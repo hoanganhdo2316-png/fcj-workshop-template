@@ -1,30 +1,24 @@
 ---
 title: "Worklog Tuần 2"
-date: 2025-09-29
+date: 2026-09-21
 weight: 2
 chapter: false
-pre: " <b> 1.2. </b> "
+pre: " <b> 1.2 </b> "
 ---
 
-**Thời gian:** 29/09/2025 – 05/10/2025
+**Thời gian:** 21/09/2026 – 27/09/2026
 
-### Mục tiêu tuần 2
+## Tổng quan AWS và **IAM**
 
-- Hiểu máy chủ ảo và mạng riêng trong AWS.
-- Tìm hiểu cách tài nguyên **EC2** giao tiếp trong **VPC**.
-
-### Nội dung học tập trong tuần
+### Nội dung thực hiện trong tuần
 
 | STT | Nội dung thực hiện | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | ---: | --- | --- | --- | --- |
-| 1 | Tìm hiểu loại instance, AMI, storage, security group và cách truy cập **EC2**. | 29/09/2025 | 30/09/2025 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
-| 2 | Ôn tập **VPC**, subnet, route table, internet gateway và ranh giới mạng. | 01/10/2025 | 02/10/2025 | [**Amazon VPC**](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
-| 3 | Phân biệt public/private subnet và vai trò của **IAM** trong truy cập instance. | 03/10/2025 | 05/10/2025 | [**VPC** subnets](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html), [**EC2** **IAM** roles](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) |
-| 4 | Thử dựng máy chủ **Amazon EC2** đầu tiên với loại instance micro. | 29/09/2025 | 05/10/2025 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
-| 5 | Học cách kết nối đến máy chủ **Amazon EC2** qua SSH bằng tệp khóa riêng `.pem`. | 29/09/2025 | 29/09/2025 | [SSH – **Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) |
+| 1 | Ôn tập các nhóm dịch vụ compute, storage, database, networking, security, monitoring và AI. | 25/09/2026 | 25/09/2026 | [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
+| 2 | Thực hiện nhiệm vụ dùng thử các dịch vụ AWS cơ bản để tích lũy thêm tín dụng **AWS Free Tier**, với tổng ưu đãi tối đa 200 USD. | 25/09/2026 | 25/09/2026 | [**AWS Free Tier**](https://aws.amazon.com/free/) |
+| 3 | Tìm hiểu xác thực, phân quyền, cách đánh giá policy của **IAM**. | 26/09/2026 | 26/09/2026 | [**IAM**](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
+| 4 | Tìm hiểu cách quản lý thông tin xác thực an toàn và hạn chế dùng access key dài hạn. | 27/09/2026 | 28/09/2026 | [**IAM** best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
 
 ### Kết quả đạt được trong tuần
 
-- Hiểu mối quan hệ giữa **EC2** và các thành phần mạng xung quanh.
-- Nâng cao khả năng phân tích luồng truy cập và kiểm soát bảo mật cơ bản.
-- Dựng được máy chủ **Amazon EC2** micro đầu tiên. Tôi chọn nhầm Region ở châu Âu nên kết nối có độ trễ cao.
+Hoàn thành nhiệm vụ dùng thử và nhận 200 USD tín dụng **AWS Free Tier**. Nắm được các khái niệm cơ bản về **IAM**.

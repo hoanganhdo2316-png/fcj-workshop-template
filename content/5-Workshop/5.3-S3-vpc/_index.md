@@ -25,11 +25,53 @@ Macket uses PostgreSQL to store structured data such as listings and accounts in
 
 *The screenshot shows the PostgreSQL engine selection in **Amazon RDS**. For the workshop, choose **Full configuration** to set the networking options below.*
 
-Create a DB subnet group from the private subnets. In **RDS → Create database**, select PostgreSQL and **Full configuration**, then choose Single-AZ and set **Public access: No**. Select the DB subnet group and database security group. Connect from **EC2** with `sslmode=require`, run `SELECT 1;`, and prepare the schema for the selected source version.
+Create a DB subnet group from the private subnets. In **RDS → Create database**, select PostgreSQL and **Full configuration**, then choose Single-AZ (the demo uses one **EC2** instance in one AZ to limit costs) and set **Public access: No**. Select the DB subnet group and database security group. Connect from **EC2** with `sslmode=require`, run `SELECT 1;`, and prepare the schema for the selected source version.
 
 <!-- IMAGE 03: Private RDS or SELECT 1 from EC2. -->
 
 ### Step 3. Deploy the application
-Install `backend/requirements.txt`, set the database variables in a private environment file, and run Uvicorn `main:app` on `127.0.0.1:8000`. Build the frontend with `npm ci` and `npm run build`. Serve `dist/` through Nginx and proxy `/api/` to Uvicorn. Configure DNS and HTTPS, then check `/api/health`.
+Use the Docker Compose file included in the repository to run Macket’s two web services. You can run them on your computer or on the **EC2** instance from Step 1.
+
+1. **Prepare the host and database.** Install Git, Docker, and Docker Compose. The host needs a TLS connection to PostgreSQL. If you use the private **RDS** database from Step 2, run the app on an **EC2** instance with database access. For a local run, use a test PostgreSQL database with TLS that the container can reach. To view listings, prepare a test database with the schema for your Macket version and sample data.
+
+2. **Clone the repository and create a separate configuration file.** Run these commands on the host that will run the app.
+
+   ```bash
+   git clone https://github.com/hoanganhdo2316-png/macket-aws.git
+   cd macket-aws
+   ```
+
+   Create `macket-backend.env` in your home directory, outside the repository. Replace the example values with your own.
+
+   ```dotenv
+   DB_HOST=your-postgresql-endpoint
+   DB_PORT=5432
+   DB_NAME=macket
+   DB_USER=your_app_user
+   DB_PASSWORD=your_database_password
+   AWS_DEFAULT_REGION=ap-southeast-1
+   MACKET_MEDIA_BUCKET=your-media-bucket
+   ```
+
+   `MACKET_MEDIA_BUCKET` identifies your media bucket. To display images, the backend needs permission to read the objects, for example through an **EC2 IAM** role. Add credentials only for the features you need to test and keep them in the separate environment file.
+
+3. **Build and start the web services.** From the repository root, run these commands in Bash. In PowerShell, use `$env:MACKET_RUNTIME_ENV = Join-Path $HOME 'macket-backend.env'` and then run the two Docker commands below.
+
+   ```bash
+   export MACKET_RUNTIME_ENV="$HOME/macket-backend.env"
+   docker compose up -d --build backend-api frontend
+   docker compose ps
+   ```
+
+   Compose builds the backend and runs FastAPI via Uvicorn. The frontend image installs dependencies, builds the UI, and serves it with Nginx. Nginx forwards `/api/` requests to the backend over the Compose network. The only host port published for this check is web port `8080` on loopback.
+
+4. **Verify the web app and database.** Open `http://127.0.0.1:8080` on the host running Compose, then check both endpoints.
+
+   ```bash
+   curl -fsS http://127.0.0.1:8080/api/health
+   curl -fsS http://127.0.0.1:8080/api/db-health
+   ```
+
+   `/api/health` confirms the API is running. `/api/db-health` confirms the backend can reach PostgreSQL. Then open a sample listing to check the results and images. If a check fails, inspect `docker compose logs --tail=50 backend-api frontend`. For domain access on **EC2**, configure host Nginx to forward HTTPS traffic to `127.0.0.1:8080` and repeat the checks through your domain.
 
 <!-- IMAGE 04: Site over HTTPS and health check. -->

@@ -14,7 +14,7 @@ Nền tảng dùng AI để giúp cửa hàng và reseller tìm nguồn MacBook 
 
 ## 1. Tóm tắt dự án
 
-Cửa hàng và reseller muốn thu mua thiết bị trực tiếp từ người dùng cá nhân thường phải đọc nhiều bài đăng của những người bán thương mại khác. Macket tập trung vào thị trường Apple MacBook đã qua sử dụng và giúp người thu mua tìm các bài đăng có khả năng đến từ người bán máy chính chủ.
+Cửa hàng và reseller muốn thu mua thiết bị trực tiếp từ người dùng cá nhân thường phải liên tục lướt Facebook nhiều giờ, mà chủ yếu là các bài đăng bán spam của các cửa hàng khác. Nhưng bài đăng bán với giá tốt lại có thể xuất hiện bất kỳ lúc nào và dễ bị bỏ sót. Macket tập trung vào thị trường Apple MacBook đã qua sử dụng và giúp người thu mua tìm các bài đăng có khả năng đến từ người bán máy chính chủ.
 
 Hệ thống thu thập bài đăng từ các nhóm Facebook, phát hiện nội dung trùng lặp và dùng mô hình ngôn ngữ lớn (LLM) để phân loại người bán. Người thu mua có thể lọc kết quả và mở bài đăng gốc để liên hệ.
 
@@ -24,7 +24,7 @@ Macket được thiết kế cho AWS Region Singapore. Dự án hiện dùng Ope
 
 **Khó khăn hiện tại**
 
-- Bài đăng phân tán trong nhiều nhóm Facebook. Người thu mua phải theo dõi từng nhóm, trong khi những máy có giá tốt có thể đã được bán trước khi họ thấy bài đăng.
+- Bài đăng phân tán trong nhiều nhóm Facebook, với số lượng lớn và không được phân loại. Trong khi các bài đăng với giá tốt có thể xuất hiện và bị thu mua nhanh chóng bởi các cửa hàng khác.
 - Model, cấu hình, giá và tình trạng máy thường được viết dưới dạng văn bản tự do. Cùng một bài đăng có thể xuất hiện ở nhiều nhóm.
 - Bài đăng của reseller có thể giống bài thanh lý của cá nhân, khiến người thu mua khó xác định nguồn hàng phù hợp.
 
@@ -60,35 +60,39 @@ Sau khi nhận dữ liệu, backend kiểm tra bài đăng trùng lặp và đ�
 
 ## 5. Lộ trình phát triển
 
-**Giai đoạn 1 · Hạ tầng nền tảng**
+### Giai đoạn 1 · Hạ tầng nền tảng
 
 - Thiết lập **EC2**, **RDS**, **VPC** và **S3**.
 - Cấu hình tên miền, HTTPS và Backend API.
 - Thiết lập Public Subnet, Private DB Subnet và Security Group.
 - Tích hợp **S3 Gateway Endpoint**.
 - Kiểm thử kết nối giữa các thành phần.
-**Giai đoạn 2 · Tự động hóa thu thập dữ liệu**
+
+### Giai đoạn 2 · Tự động hóa thu thập dữ liệu
 
 - Hoàn thiện module thu thập bài đăng.
 - Tích hợp dịch vụ crawling bên ngoài.
 - Xây dựng cơ chế phát hiện dữ liệu trùng lặp.
 - Tích hợp **EventBridge Scheduler** và **AWS Lambda**.
 - Hoàn thiện quá trình lưu trữ bài đăng và hình ảnh.
-**Giai đoạn 3 · Xử lý và phân loại bằng AI**
+
+### Giai đoạn 3 · Xử lý và phân loại bằng AI
 
 - Tích hợp LLM qua OpenAI API và xem xét chuyển sang **Amazon Bedrock** khi có quyền truy cập mô hình phù hợp.
 - Xây dựng System Prompt quy định các tiêu chí phân loại người bán.
 - Hoàn thiện AI Worker tự động phân tích nội dung bài đăng.
 - Kiểm thử độ chính xác của kết quả phân loại trên dữ liệu thực tế.
 - Tối ưu System Prompt và chi phí sử dụng mô hình AI.
-**Giai đoạn 4 · Phát triển ứng dụng**
+
+### Giai đoạn 4 · Phát triển ứng dụng
 
 - Hoàn thiện giao diện người dùng.
 - Phát triển các bộ lọc bài đăng và người bán.
 - Tích hợp Zalo OAuth.
 - Tối ưu trải nghiệm tìm kiếm và hiển thị kết quả.
 - Thực hiện kiểm thử chức năng toàn hệ thống.
-**Giai đoạn 5 · Bảo mật và tối ưu vận hành**
+
+### Giai đoạn 5 · Bảo mật và tối ưu vận hành
 
 - Hoàn thiện quy trình CI/CD với GitHub Actions và **Amazon ECR**.
 - Tích hợp **CloudFront** và **AWS WAF**.
@@ -96,34 +100,38 @@ Sau khi nhận dữ liệu, backend kiểm tra bài đăng trùng lặp và đ�
 - Thiết lập giám sát thông qua **CloudWatch** và **CloudTrail**.
 - Thực hiện kiểm thử tải và đánh giá khả năng mở rộng.
 - Đánh giá và tối ưu chi phí vận hành AWS.
-## 6. Dự toán chi phí
 
-Kiến trúc Macket được thiết kế theo hướng tiết kiệm chi phí trong giai đoạn phát triển ban đầu, đồng thời duy trì khả năng mở rộng khi số lượng người dùng tăng lên.
+## 6. Dự toán chi phí & chi phí thực tế {#6-dự-toán-chi-phí}
 
-Dự toán sơ bộ dưới đây sử dụng Region Singapore, mô hình On-Demand, một **EC2** instance và một **RDS** instance Single-AZ.
+Dự toán theo tháng dùng giá On-Demand tại Singapore cho cấu hình tham chiếu với một instance **EC2** và một instance **RDS** Single-AZ. Cột thực tế lấy từ bảng **AWS Cost Explorer** có bộ lọc cho kỳ **01–30/11/2026**, tại thời điểm chụp ngày **28/11/2026**.
 
-| Dịch vụ | Chi phí dự kiến/tháng (USD) |
-| --- | ---: |
-| **Amazon EC2** và **EBS** | 13–23 |
-| **Amazon RDS** PostgreSQL | 20–27 |
-| **Amazon S3** | 1–3 |
-| **Amazon ECR** | 0.5–2 |
-| **Amazon CloudFront** | 0–3 |
-| **AWS WAF** | 6–10 |
-| **Amazon Route 53** | 0.5–1 |
-| **AWS Lambda** và **EventBridge** | 0–1 |
-| **AWS Secrets Manager** | 1–3 |
-| **Amazon CloudWatch** | 1–4 |
-| **AWS CloudTrail** | 0–2 |
-| Public IPv4 | 3.65 |
-| **S3 Gateway Endpoint** | 0 |
-| Tổng chi phí dự kiến | 46.65–82.65 |
+| Dịch vụ hoặc nhóm chi phí | Dự toán (USD/tháng) | Thực tế ghi nhận (USD) |
+| --- | ---: | ---: |
+| **Amazon RDS for PostgreSQL** | 20–27 | 13,68 |
+| **Amazon EC2** và **Amazon EBS** | 13–23 | 7,07 (5,69 EC2-Instances + 1,38 EC2-Other) |
+| **AWS WAF** | 6–10 | 2,37 |
+| **Amazon Route 53** | 0,50–1 | 0,50 |
+| **Amazon ECR** | 0,50–2 | 0,01 |
+| **Amazon S3** | 1–3 | 0,00 |
+| **Amazon CloudFront** | 0–3 | 0,00 |
+| **AWS Secrets Manager** | 1–3 | 0,00 |
+| **Amazon VPC** | — | 2,16 |
+| **AWS Lambda** và **Amazon EventBridge** | 0–1 | 0,00 cho **Lambda**, **EventBridge** — |
+| **Amazon CloudWatch** | 1–4 | — |
+| **AWS CloudTrail** | 0–2 | — |
+| Public IPv4 | 3,65 | — |
+| **S3 Gateway Endpoint** | 0 | — |
+| **Tổng** | **46,65–82,65** | **25,80** |
 
-Dự toán chưa bao gồm chi phí **Amazon Bedrock**, OpenAI API, dịch vụ crawling bên ngoài, thuế và đăng ký tên miền. Chi phí thực tế phụ thuộc vào cấu hình tài nguyên và mức độ sử dụng.
+Dấu **—** nghĩa là bảng dự toán hoặc ảnh báo cáo không cung cấp số riêng cho khoản đó. Dòng **EC2** thực tế cộng hai nhóm AWS hiển thị là `EC2-Instances` và `EC2-Other`. Ảnh không tách riêng **EBS** hay Public IPv4, nên chi phí **VPC** được giữ ở dòng riêng. Tổng thực tế lấy từ dòng **Total costs** của bảng Cost Explorer.
 
-### Chi phí ghi nhận trên AWS Cost Explorer
+Dự toán chưa bao gồm **Amazon Bedrock**, OpenAI API, dịch vụ crawling bên ngoài, thuế và đăng ký tên miền. Chi phí thực tế phụ thuộc vào cấu hình tài nguyên và mức sử dụng.
 
-Bảng AWS Cost Explorer cho kỳ **01–30/11/2026** hiển thị **25,80 USD** tại thời điểm chụp ngày **28/11/2026**. Hai khoản lớn nhất là **RDS** (13,68 USD) và **EC2 Instances** (5,69 USD). Đây là số liệu của báo cáo có bộ lọc đang áp dụng.
+### Vì sao chi phí ghi nhận thấp hơn dự toán?
+
+- **Cấu hình demo tối thiểu.** Macket dùng một instance **EC2** cấu hình nhỏ cho giai đoạn demo. Hai nhóm chi phí liên quan đến **EC2** cộng lại là **7,07 USD** tại thời điểm chụp, thấp hơn khoảng dự toán **13–23 USD/tháng** cho **EC2** và **EBS**.
+- **Ít dữ liệu thực và lưu lượng truy cập.** Lượng bài đăng, ảnh và yêu cầu từ người dùng trong giai đoạn demo còn thấp, nên nhu cầu lưu trữ, phân phối nội dung và xử lý theo lượt cũng thấp.
+- **Thu thập có giới hạn.** Workshop ghi nhận **EventBridge Scheduler** đang tắt tại lần kiểm tra. Các lượt thử có giới hạn số bài, nên tải từ thu thập và xử lý thấp hơn khi hệ thống chạy định kỳ.
 
 ![Bảng chi phí AWS và kỳ báo cáo tháng 11/2026](/images/2-Proposal/macket-cost-explorer-nov-2026.png)
 

@@ -1,27 +1,28 @@
 ---
 title: "Week 6 Worklog"
-date: 2025-10-27
+date: 2026-10-19
 weight: 6
 chapter: false
-pre: " <b> 1.6. </b> "
+pre: " <b> 1.6 </b> "
 ---
 
-**Period:** 27/10/2025 – 02/11/2025
+**Period:** 19/10/2026 – 25/10/2026
 
-### Week 6 objectives
+## Study-assistant chatbot and Macket kickoff
 
-- Learn container packaging and the AWS container image registry.
-- Understand operational monitoring and audit history.
+### Tasks carried out this week
 
-### Learning activities during the week
-
-| No. | Activities | Start Date | Completion Date | Reference Material |
+| No. | Task | Start Date | Completion Date | Reference |
 | ---: | --- | --- | --- | --- |
-| 1 | Studied Docker images, containers, Dockerfiles, ports, volumes, and environment configuration. | 27/10/2025 | 28/10/2025 | [Docker](https://docs.docker.com/learn/) |
-| 2 | Reviewed **Amazon ECR** repositories, image tags, permissions, and image publishing concepts. | 29/10/2025 | 30/10/2025 | [**Amazon ECR**](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html) |
-| 3 | Learned the difference between **CloudWatch** metrics/logs/alarms and **CloudTrail** API activity records. | 31/10/2025 | 02/11/2025 | [**Amazon CloudWatch**](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html), [**AWS CloudTrail**](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) |
+| 1 | Studied **Amazon Bedrock** concepts, foundation models, model access, prompts, and responsible usage considerations. | 19/10/2026 | 19/10/2026 | [**Amazon Bedrock**](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) |
+| 2 | Learned the purpose of Apify as an external web-crawling and data-collection tool. | 20/10/2026 | 20/10/2026 | [Apify](https://docs.apify.com/) |
+| 3 | Reviewed how Docker and AWS services can support repeatable application workflows. | 21/10/2026 | 21/10/2026 | [Docker](https://docs.docker.com/learn/), [**Amazon ECR**](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html) |
+| 4 | Consolidated notes across **IAM**, compute, storage, databases, networking, serverless, security, monitoring, and AI. | 22/10/2026 | 22/10/2026 | [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
+| 5 | Started building a study-assistant chatbot using **Amazon EC2**, **Amazon RDS**, and **Amazon Bedrock**. | 20/10/2026 | 22/10/2026 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html), [**Amazon RDS**](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html), [**Amazon Bedrock**](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) |
+| 6 | Continued building the study-assistant chatbot using **Amazon EC2**, **Amazon RDS**, and **Amazon Bedrock**. | 23/10/2026 | 24/10/2026 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html), [**Amazon RDS**](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html), [**Amazon Bedrock**](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) |
+| 7 | Assessed the chatbot's practical applications and decided to switch to Macket. | 24/10/2026 | 24/10/2026 | — |
+| 8 | Analyze the project requirements, identify the main system components, and define the data collection and processing workflow. | 25/10/2026 | 25/10/2026 | — |
 
-### Weekly results
+### Achievements this week
 
-- Understood the path from application source to a container image repository.
-- Distinguished service health monitoring from account activity auditing.
+Developed the chatbot from 20/10 to 24/10. After assessing its practical use, began analyzing Macket’s requirements on 25/10.

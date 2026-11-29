@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Dịch vụ sử dụng"
 weight: 2
 chapter: false
@@ -10,6 +11,7 @@ pre: " <b> 5.1.2. </b> "
 | Dịch vụ | Vai trò trong Macket |
 | --- | --- |
 | **Amazon EC2** | Chạy backend FastAPI và Nginx. |
+| **AWS Systems Manager** | Cho phép mở phiên dòng lệnh để quản trị **Amazon EC2** qua Session Manager khi đã cấu hình. |
 | **AWS Lambda** | Tài nguyên gọi API Apify. Luồng cập nhật `Skip Author` được mô tả trong kiến trúc mục tiêu. |
 | **Amazon RDS for PostgreSQL** | Lưu bài đăng, kết quả phân loại và danh sách `Skip Author`. |
 | **Amazon S3** | Lưu ảnh của bài đăng. |

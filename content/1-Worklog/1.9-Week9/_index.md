@@ -1,40 +1,28 @@
 ---
 title: "Week 9 Worklog"
-date: 2026-10-25
+date: 2026-11-09
 weight: 9
 chapter: false
-pre: " <b> 1.9. </b> "
+pre: " <b> 1.9 </b> "
+aliases:
+  - /1-worklog/1.12-week12/
 ---
 
-**Period:** 25/10/2026 – 30/10/2026
+**Period:** 09/11/2026 – 15/11/2026
 
-### Week 9 objectives
+## Integration testing, infrastructure, and documentation
 
-- Analyze the requirements and define the scope of the Macket project, an automated platform for collecting and filtering second-hand electronics listings from Facebook.
-- Design a cloud architecture using AWS services with consideration for scalability and infrastructure costs.
-- Deploy and configure the foundational AWS infrastructure, including **Amazon VPC**, **EC2**, **RDS** PostgreSQL, and **S3**.
-- Establish the backend development environment and verify connectivity between cloud resources.
-- Configure domain access and secure communication using HTTPS.
+### Tasks carried out this week
 
-### Activities during the week
-
-| No. | Activities | Start Date | Completion Date | Reference Material |
+| No. | Task | Start Date | Completion Date | Reference |
 | ---: | --- | --- | --- | --- |
-| 1 | Analyze the project requirements, identify the main system components, and define the data collection and processing workflow. | 25/10/2026 | 25/10/2026 | — |
-| 2 | Design the AWS cloud architecture. Select appropriate AWS services, including **EC2**, **RDS**, **S3**, and **Lambda**. Review the proposed infrastructure and estimate operating costs. | 26/10/2026 | 26/10/2026 | [AWS Pricing Calculator](https://calculator.aws/) |
-| 3 | Configure the **Amazon VPC** environment, subnets, route tables, and Security Groups. Launch an **EC2** instance running Ubuntu and establish remote access through SSH. | 27/10/2026 | 27/10/2026 | [**Amazon VPC**](https://docs.aws.amazon.com/vpc/) |
-| 4 | Deploy **Amazon RDS** PostgreSQL, configure database access permissions, and establish connectivity between **EC2** and **RDS** using an encrypted connection. | 28/10/2026 | 28/10/2026 | [**Amazon RDS**](https://docs.aws.amazon.com/rds/) |
-| 5 | Initialize the FastAPI backend, configure SQLAlchemy and PostgreSQL drivers, and implement health-check endpoints. Investigate and resolve database integration and embedding test errors. | 29/10/2026 | 29/10/2026 | [FastAPI Documentation](https://fastapi.tiangolo.com/) |
-| 6 | Configure **Amazon S3** for media storage. Set up Nginx as a reverse proxy and run the backend as a systemd service. | 30/10/2026 | 30/10/2026 | [**Amazon S3**](https://docs.aws.amazon.com/s3/) |
-| 7 | Point the `macket.io.vn` domain to the server and enable HTTPS using Certbot. | 30/10/2026 | 30/10/2026 | [Certbot](https://certbot.eff.org/) |
+| 1 | Perform integration testing across Apify, the ingestion module, **RDS** PostgreSQL, the AI Worker, and the web application. Review processing logs and identify a workflow issue where newly collected posts remain pending because the AI Worker is not automatically triggered after ingestion. | 09/11/2026 | 09/11/2026 | [**AWS Lambda**](https://docs.aws.amazon.com/lambda/) |
+| 2 | Review the deployed AWS resources and verify connectivity between **EC2**, **RDS** PostgreSQL, and **S3**. Review Security Groups and resource access permissions. | 10/11/2026 | 10/11/2026 | [**Amazon VPC**](https://docs.aws.amazon.com/vpc/) |
+| 3 | Configure an **S3** Gateway **VPC** Endpoint to improve connectivity between **EC2** and **S3**. Review the associated route tables and investigate the network path used by **S3** requests. | 11/11/2026 | 11/11/2026 | [Gateway Endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html) |
+| 4 | Review application logs, data ingestion results, and outstanding AI Worker integration issues. Evaluate infrastructure costs and identify potential improvements to system reliability and automation. | 12/11/2026 | 12/11/2026 | [AWS Pricing Calculator](https://calculator.aws/) |
+| 5 | Update the cloud architecture diagram to accurately reflect the deployed resources, subnet configuration, and service connections. | 13/11/2026 | 13/11/2026 | — |
+| 6 | Summarize the project implementation results, document technical limitations and future improvements, and prepare the final internship report. | 14/11/2026 | 15/11/2026 | — |
 
-### Weekly results
+### Achievements this week
 
-- Defined the project requirements and designed the initial AWS cloud architecture for Macket.
-- Established the foundational networking, computing, database, and storage infrastructure.
-- Successfully configured **EC2** and established connectivity with **RDS** PostgreSQL.
-- Initialized the FastAPI backend and verified the application and database health-check endpoints.
-- Resolved initial database integration errors and successfully tested vector embedding storage.
-- Configured the project domain, Nginx reverse proxy, and HTTPS access.
-- The basic Macket interface was accessible at `macket.io.vn`.
-- Established a functional cloud environment for further application development.
+Found that new posts remained pending after ingestion. Configured an **S3** gateway endpoint and updated the architecture documentation.

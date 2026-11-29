@@ -1,24 +1,37 @@
 ---
-title: "Set up the data pipeline"
-weight: 4
+title: "Configure Lambda"
+weight: 5
 chapter: false
-pre: " <b> 5.4. </b> "
-aliases:
-  - /5-workshop/5.4-s3-onprem/5.4.1-create-media-storage/
-  - /5-workshop/5.4-s3-onprem/5.4.2-connect-apify/
-  - /5-workshop/5.4-s3-onprem/5.4.3-configure-ai/
+pre: " <b> 5.5. </b> "
 ---
 
-1. **S3:** Create a media bucket in Singapore with **Block Public Access** enabled. Grant the EC2 role access to the media prefix. The Media Worker uploads images and the backend issues presigned URLs.
-2. **Apify:** Choose an Actor, source group, and post limit. Configure `APIFY_TOKEN` and `APIFY_WEBHOOK_TOKEN` on the backend. Under **Integrations**, add an **HTTP request** for the **Run succeeded** event (`ACTOR.RUN.SUCCEEDED`). Send it over HTTPS to `/api/webhooks/apify` with the `X-Webhook-Token` header.
+See [5.4 – Developer workflow](../5.6-cleanup/) for how Macket uses Docker and **Amazon ECR**.
 
-   When a collection run succeeds, Apify automatically sends the webhook. The backend uses the run ID in the notification to retrieve the results and import them into RDS. This removes the need to poll Apify for run status.
+1. **Prepare.** Create a private **Amazon ECR** repository called `macket-apify-collector` in Singapore. Create the **AWS Lambda** function in the same Region.
 
-   ![Apify Integrations showing an enabled HTTP webhook for the Run succeeded event](/images/5-Workshop/5.4-S3-onprem/macket-apify-webhook.png)
+2. **Build and push.** From the repository root, use Bash or Git Bash with Docker Buildx and an authenticated AWS CLI.
 
-3. **AI Worker:** Configure the OpenAI API, system prompt, and processing limits. Use the runner under `deploy/macket-ai-pipeline*` for container deployment. Stage 1 classifies posts. Eligible individual sales proceed to Stage 2 for product extraction before media processing.
+   ```bash
+   REGION=ap-southeast-1
+   ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
+   REGISTRY="$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"
+   IMAGE_URI="$REGISTRY/macket-apify-collector:lab-$(git rev-parse --short HEAD)"
 
-   ![The two stages of the AI Worker: post classification and information extraction](/images/5-Workshop/5.4-S3-onprem/macket-ai-worker-stages.png)
+   aws ecr get-login-password --region "$REGION" |
+     docker login --username AWS --password-stdin "$REGISTRY"
+   docker buildx build --platform linux/amd64 --provenance=false --load \
+     -f apify/Dockerfile.lambda -t "$IMAGE_URI" apify
+   docker push "$IMAGE_URI"
+   printf '%s\n' "$IMAGE_URI"
+   ```
 
-<!-- IMAGE 05: Apify sample and matching RDS record. -->
-<!-- IMAGE 06: AI result and S3 image for the same sample. -->
+3. **Create the function.** Select **Container image**, use the printed `IMAGE_URI`, choose `x86_64`, and attach a role with logging permissions, for example through `AWSLambdaBasicExecutionRole`. The function needs HTTPS access to Macket and Apify. Under **Environment variables**, set:
+
+   - `COLLECTOR_CONFIG_URL` to `https://your-domain.example/api/collector/config`.
+   - `COLLECTOR_CONFIG_TOKEN` to the value configured on the backend.
+
+4. **Test.** Enable a sample Facebook group and test with `{"dry_run": true}`. A `DRY_RUN` response confirms the function can read its configuration without starting Apify. After configuring the webhook in [5.6 – Data flows](../5.5-policy/), test with `{}`, a low post limit, and the schedule disabled. Open `/aws/lambda/<function-name>` in **CloudWatch Logs** and match the `run_id` to **Apify → Runs**.
+
+[Create a Lambda function from a container image](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html).
+
+<!-- IMAGE 07: Lambda image source, Scheduler target, or run log. -->
