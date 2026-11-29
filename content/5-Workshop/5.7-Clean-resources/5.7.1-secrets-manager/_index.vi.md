@@ -5,4 +5,10 @@ chapter: false
 pre: " <b> 5.7.1. </b> "
 ---
 
-Kiến trúc dùng **AWS Secrets Manager** để quản lý API key, token webhook và thông tin kết nối cơ sở dữ liệu. Phần thực hành cấu hình biến môi trường riêng cho backend. Xác minh tích hợp **Secrets Manager** trước khi dùng trong demo và cấp quyền đọc secret theo vai trò **IAM** của từng thành phần.
+Macket sẽ quản lý các thông tin xác thực sau trong **AWS Secrets Manager**:
+
+- OpenAI API key
+- Apify API key
+- Mật khẩu cơ sở dữ liệu **Amazon RDS**
+
+Tạo các secret trong **Secrets Manager**, rồi cấp quyền đọc qua **IAM** cho thành phần cần sử dụng từng secret.

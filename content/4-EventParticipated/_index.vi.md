@@ -18,7 +18,7 @@ pre: " <b> 4. </b> "
 > * Việc liệt kê này giúp thể hiện rõ sự tham gia thực tế của bạn, cũng như các kỹ năng mềm và kinh nghiệm bạn đã tích lũy qua từng sự kiện.
 
 
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+Báo cáo ghi lại ba sự kiện tôi đã tham gia.
 
 ### [Event 1 · Cloud Mastery](4.1-event1/)
 
@@ -29,6 +29,10 @@ Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là
 ### [Event 2 · Hear, Think, Speak](4.2-event2/)
 
 &emsp;**Ngày tham dự:** 24/10/2026
+
+&emsp;**Vai trò:** Người tham dự
+
+### [Event 3 · AWS Cloud & AI Day Hanoi](4.3-event3/)
 
 &emsp;**Vai trò:** Người tham dự
 

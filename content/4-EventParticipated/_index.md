@@ -17,7 +17,7 @@ pre: " <b> 4. </b> "
 > * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
 > * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
 
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
+This report covers three events I attended.
 
 ### [Event 1 · Cloud Mastery](4.1-event1/)
 
@@ -30,5 +30,9 @@ During my internship, I participated in two events. Each one was a memorable exp
 ### [Event 2 · Hear, Think, Speak](4.2-event2/)
 
 &emsp;**Event date:** 24/10/2026
+
+&emsp;**Role:** Attendee
+
+### [Event 3 · AWS Cloud & AI Day Hanoi](4.3-event3/)
 
 &emsp;**Role:** Attendee
