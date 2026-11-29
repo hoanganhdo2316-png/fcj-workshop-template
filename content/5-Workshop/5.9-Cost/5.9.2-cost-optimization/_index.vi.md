@@ -1,8 +1,10 @@
 ---
 title: "Tối ưu chi phí"
-weight: 3
+weight: 2
 chapter: false
-pre: " <b> 5.9.3. </b> "
+pre: " <b> 5.9.2. </b> "
+aliases:
+  - /5-workshop/5.9-cost/5.9.3-cost-optimization/
 ---
 
 Dùng một máy **EC2** và **RDS** Single-AZ cho demo. Giới hạn số bài ở mỗi lượt thu thập, bỏ bài trùng và dùng danh sách `Skip Author` để giảm lượt gọi AI. Theo dõi riêng chi phí Apify và OpenAI API.
