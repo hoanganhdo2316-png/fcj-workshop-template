@@ -1,31 +1,28 @@
 ---
 title: "Worklog Tuần 7"
-date: 2025-11-03
+date: 2026-10-26
 weight: 7
 chapter: false
-pre: " <b> 1.7. </b> "
+pre: " <b> 1.7 </b> "
 ---
 
-**Thời gian:** 03/11/2025 – 10/11/2025
+**Thời gian:** 26/10/2026 – 01/11/2026
 
-### Mục tiêu tuần 7
+## Hạ tầng Macket và thử nghiệm Apify
 
-- Khám phá khả năng AI tạo sinh trên AWS và công cụ thu thập dữ liệu hỗ trợ.
-- Tổng hợp kiến thức AWS đã học trong giai đoạn này.
-- Bắt đầu xây dựng chatbot hỗ trợ học tập bằng **Amazon EC2**, **Amazon RDS** và **Amazon Bedrock**.
-
-### Nội dung học tập trong tuần
+### Nội dung thực hiện trong tuần
 
 | STT | Nội dung thực hiện | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | ---: | --- | --- | --- | --- |
-| 1 | Tìm hiểu **Amazon Bedrock**, foundation model, model access, prompt và các lưu ý về sử dụng AI có trách nhiệm. | 03/11/2025 | 04/11/2025 | [**Amazon Bedrock**](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) |
-| 2 | Tìm hiểu Apify là công cụ bên ngoài dùng cho web crawling và thu thập dữ liệu. | 05/11/2025 | 06/11/2025 | [Apify](https://docs.apify.com/) |
-| 3 | Ôn tập cách Docker và các dịch vụ AWS hỗ trợ quy trình ứng dụng có thể lặp lại. | 07/11/2025 | 08/11/2025 | [Docker](https://docs.docker.com/learn/), [**Amazon ECR**](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html) |
-| 4 | Hệ thống hóa kiến thức về **IAM**, compute, storage, database, networking, serverless, security, monitoring và AI. | 09/11/2025 | 10/11/2025 | [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
-| 5 | Bắt đầu xây dựng chatbot hỗ trợ học tập bằng **Amazon EC2**, **Amazon RDS** và **Amazon Bedrock**. | Giữa tuần | Cuối Tuần 7 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html), [**Amazon RDS**](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html), [**Amazon Bedrock**](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) |
+| 1 | Thiết kế kiến trúc trên AWS, chọn **EC2**, **RDS**, **S3** và **Lambda**, sau đó rà soát phương án hạ tầng và ước tính chi phí vận hành. | 26/10/2026 | 26/10/2026 | [AWS Pricing Calculator](https://calculator.aws/) |
+| 2 | Cấu hình **Amazon VPC**, subnet, bảng định tuyến và security group. Khởi tạo máy chủ **EC2** chạy Ubuntu và thiết lập truy cập từ xa qua SSH. | 27/10/2026 | 27/10/2026 | [**Amazon VPC**](https://docs.aws.amazon.com/vpc/) |
+| 3 | Triển khai **Amazon RDS** for PostgreSQL, cấu hình quyền truy cập cơ sở dữ liệu và thiết lập kết nối mã hóa giữa **EC2** và **RDS**. | 28/10/2026 | 28/10/2026 | [**Amazon RDS**](https://docs.aws.amazon.com/rds/) |
+| 4 | Khởi tạo backend FastAPI, cấu hình SQLAlchemy và trình điều khiển PostgreSQL, đồng thời xây dựng endpoint kiểm tra trạng thái. Phân tích và khắc phục lỗi tích hợp cơ sở dữ liệu và thử nghiệm embedding. | 29/10/2026 | 29/10/2026 | [FastAPI Documentation](https://fastapi.tiangolo.com/) |
+| 5 | Cấu hình **Amazon S3** để lưu trữ tệp đa phương tiện. Thiết lập Nginx làm reverse proxy và chạy backend dưới dạng dịch vụ systemd. | 30/10/2026 | 30/10/2026 | [**Amazon S3**](https://docs.aws.amazon.com/s3/) |
+| 6 | Trỏ tên miền `macket.io.vn` về máy chủ và bật HTTPS bằng Certbot. | 30/10/2026 | 30/10/2026 | [Certbot](https://certbot.eff.org/) |
+| 7 | Nghiên cứu các thư viện mã nguồn mở để thu thập bài đăng Facebook. Thử nghiệm crawler ban đầu, gặp lỗi phụ thuộc và phân tích JSON, rồi đánh giá các phương án thay thế. | 31/10/2026 | 31/10/2026 | [GitHub](https://github.com/) |
+| 8 | Đánh giá các Apify Actor dành cho nhóm Facebook. Thử nghiệm Actor ban đầu và ghi nhận hạn chế về chi phí cùng tỷ lệ cao bài đăng từ người bán thương mại. | 01/11/2026 | 01/11/2026 | [Apify Store](https://apify.com/store) |
 
 ### Kết quả đạt được trong tuần
 
-- Hiểu ở mức tổng quan cách **Bedrock** có thể được tích hợp vào ứng dụng AI.
-- Nhận biết ranh giới giữa dịch vụ do AWS quản lý và công cụ bên ngoài như Apify.
-- Bắt đầu dự án chatbot và tiếp tục phát triển trong [Tuần 8](../1.8-week8/).
+Thiết lập hạ tầng, kết nối backend với PostgreSQL và truy cập được giao diện cơ bản qua `macket.io.vn`. Các thử nghiệm đầu tiên giúp xác định hạn chế của phương án thu thập.

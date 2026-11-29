@@ -25,11 +25,53 @@ Macket chọn PostgreSQL vì có thể lưu dữ liệu có cấu trúc như bà
 
 *Ảnh minh họa bước chọn PostgreSQL trong **Amazon RDS**. Khi làm theo workshop, chọn **Full configuration** để thiết lập mạng theo hướng dẫn bên dưới.*
 
-Tạo DB subnet group từ các private subnet. Trong **RDS → Create database**, chọn PostgreSQL và **Full configuration**, sau đó chọn Single-AZ và đặt **Public access: No**. Gắn DB subnet group và security group của cơ sở dữ liệu. Từ **EC2**, kết nối bằng `sslmode=require`, chạy `SELECT 1;` và chuẩn bị schema theo phiên bản mã nguồn.
+Tạo DB subnet group từ các private subnet. Trong **RDS → Create database**, chọn PostgreSQL và **Full configuration**, sau đó chọn Single-AZ (tạm thời demo chỉ dùng một **EC2** tại một AZ để tránh phát sinh chi phí) và đặt **Public access: No**. Gắn DB subnet group và security group của cơ sở dữ liệu. Từ **EC2**, kết nối bằng `sslmode=require`, chạy `SELECT 1;` và chuẩn bị schema theo phiên bản mã nguồn.
 
 <!-- ẢNH 03: RDS riêng tư hoặc SELECT 1 từ EC2. -->
 
 ### Bước 3. Triển khai ứng dụng
-Cài `backend/requirements.txt`, đặt các biến DB trong tệp môi trường riêng và chạy FastAPI với Uvicorn `main:app` trên `127.0.0.1:8000`. Build frontend bằng `npm ci` và `npm run build`. Dùng Nginx phục vụ `dist/` và proxy `/api/` tới Uvicorn. Trỏ DNS, bật HTTPS và kiểm tra `/api/health`.
+Dùng Docker Compose đi kèm mã nguồn để chạy hai thành phần web của Macket. Bạn có thể chạy trên máy cá nhân hoặc trên **EC2** đã chuẩn bị ở Bước 1.
+
+1. **Chuẩn bị máy chạy và cơ sở dữ liệu.** Cài Git, Docker và Docker Compose. Máy chạy ứng dụng cần kết nối được đến PostgreSQL qua TLS. Nếu dùng **RDS** riêng tư ở Bước 2, chạy ứng dụng trên **EC2** có quyền kết nối đến cơ sở dữ liệu. Nếu chạy trên máy cá nhân, dùng một PostgreSQL thử nghiệm có TLS mà container truy cập được. Để xem danh sách bài đăng, cơ sở dữ liệu thử nghiệm cần có schema tương ứng với phiên bản Macket và dữ liệu mẫu.
+
+2. **Tải mã nguồn và tạo cấu hình riêng.** Chạy các lệnh sau trên máy sẽ chạy ứng dụng.
+
+   ```bash
+   git clone https://github.com/hoanganhdo2316-png/macket-aws.git
+   cd macket-aws
+   ```
+
+   Tạo tệp `macket-backend.env` trong thư mục người dùng, bên ngoài thư mục mã nguồn. Thay các giá trị mẫu bằng cấu hình của bạn.
+
+   ```dotenv
+   DB_HOST=your-postgresql-endpoint
+   DB_PORT=5432
+   DB_NAME=macket
+   DB_USER=your_app_user
+   DB_PASSWORD=your_database_password
+   AWS_DEFAULT_REGION=ap-southeast-1
+   MACKET_MEDIA_BUCKET=your-media-bucket
+   ```
+
+   `MACKET_MEDIA_BUCKET` trỏ tới bucket ảnh của bạn. Để hiển thị ảnh, backend cần quyền đọc đối tượng trong bucket, chẳng hạn qua vai trò **IAM** của **EC2**. Chỉ bổ sung các thông tin xác thực cho tính năng bạn cần thử và giữ chúng trong tệp cấu hình riêng.
+
+3. **Build và khởi động web.** Chạy các lệnh sau từ thư mục gốc của repo trong Bash. Trên PowerShell, đặt đường dẫn bằng `$env:MACKET_RUNTIME_ENV = Join-Path $HOME 'macket-backend.env'`, rồi chạy hai lệnh Docker bên dưới.
+
+   ```bash
+   export MACKET_RUNTIME_ENV="$HOME/macket-backend.env"
+   docker compose up -d --build backend-api frontend
+   docker compose ps
+   ```
+
+   Compose build backend chạy FastAPI qua Uvicorn. Image frontend tự cài dependency, build giao diện và dùng Nginx để phục vụ web. Nginx chuyển yêu cầu `/api/` đến backend qua mạng nội bộ của Compose. Chỉ cổng web `8080` trên loopback của máy chạy được mở cho bước kiểm tra.
+
+4. **Kiểm tra từ ngoài vào trong.** Mở `http://127.0.0.1:8080` trên máy đang chạy Compose, rồi kiểm tra hai endpoint sau.
+
+   ```bash
+   curl -fsS http://127.0.0.1:8080/api/health
+   curl -fsS http://127.0.0.1:8080/api/db-health
+   ```
+
+   `/api/health` xác nhận API đang chạy. `/api/db-health` xác nhận backend kết nối được PostgreSQL. Sau đó mở một bài mẫu trên giao diện để kiểm tra danh sách và ảnh. Nếu có lỗi, xem `docker compose logs --tail=50 backend-api frontend`. Nếu chạy trên **EC2** và muốn truy cập bằng tên miền, cấu hình Nginx trên máy chủ chuyển lưu lượng HTTPS vào `127.0.0.1:8080` và kiểm tra lại các endpoint qua tên miền.
 
 <!-- ẢNH 04: Giao diện HTTPS và health check. -->

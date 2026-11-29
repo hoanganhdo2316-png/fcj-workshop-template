@@ -14,7 +14,7 @@ An AI-powered platform that helps electronics stores and resellers source used M
 
 ## 1. Executive summary
 
-Stores and resellers looking to buy used electronics directly from individuals spend time sorting through listings from other commercial sellers. Macket focuses on used Apple MacBooks and gives buyers one place to find posts that are more likely to come from individual owners.
+Stores and resellers looking to buy devices directly from individuals often spend hours scrolling through Facebook, where most of the listings they see are spam posts from other stores. Well-priced listings can appear at any time and are easy to miss. Macket focuses on used Apple MacBooks and helps buyers find listings that are more likely to come from individual owners.
 
 The platform collects posts from Facebook groups, detects duplicates, and uses an LLM to classify sellers. Buyers can filter the results and open the original post to contact the seller.
 
@@ -24,7 +24,7 @@ Macket is designed for the AWS Singapore Region. The project uses the OpenAI API
 
 **Current challenges**
 
-- Listings are scattered across Facebook groups. Buyers have to check several groups manually, and well-priced devices can sell before they find the post.
+- Large numbers of unclassified listings are scattered across Facebook groups, and other stores can buy well-priced devices soon after they are posted.
 - Posts use free text for the model, specifications, price, and condition. The same listing can also appear in more than one group.
 - Commercial listings can look like posts from individual owners, making it difficult to identify suitable sources.
 
@@ -60,7 +60,7 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 
 ## 5. Roadmap and milestones
 
-**Phase 1 · Infrastructure foundation**
+### Phase 1 · Infrastructure foundation
 
 - Set up **EC2**, **RDS**, **VPC**, and **S3**.
 - Configure the domain, HTTPS, and backend API.
@@ -68,7 +68,7 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 - Integrate the **S3 gateway endpoint**.
 - Test connectivity between components.
 
-**Phase 2 · Automated data collection**
+### Phase 2 · Automated data collection
 
 - Complete the post collection module.
 - Integrate the external collection service.
@@ -76,7 +76,7 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 - Integrate **EventBridge Scheduler** and **AWS Lambda**.
 - Complete post and image storage.
 
-**Phase 3 · AI processing and classification**
+### Phase 3 · AI processing and classification
 
 - Integrate the LLM through the OpenAI API and consider **Amazon Bedrock** when suitable model access is available.
 - Define seller classification criteria in the system prompt.
@@ -84,7 +84,7 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 - Test classification accuracy with real data.
 - Refine the system prompt and optimize model costs.
 
-**Phase 4 · Application development**
+### Phase 4 · Application development
 
 - Complete the user interface.
 - Develop listing and seller filters.
@@ -92,7 +92,7 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 - Refine the search and results display.
 - Test functionality across the system.
 
-**Phase 5 · Security and operational optimization**
+### Phase 5 · Security and operational optimization
 
 - Complete CI/CD with GitHub Actions and **Amazon ECR**.
 - Integrate **CloudFront** and **AWS WAF**.
@@ -101,32 +101,37 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 - Test load and assess scalability.
 - Review and optimize AWS operating costs.
 
-## 6. Budget estimate
+## 6. Cost estimate & actual costs {#6-budget-estimate}
 
-The initial design limits operating costs while allowing for future growth. This preliminary estimate assumes the Singapore Region, On-Demand pricing, one **EC2** instance, and one Single-AZ **RDS** instance.
+The monthly estimate uses Singapore On-Demand pricing for a reference configuration with one **EC2** instance and one Single-AZ **RDS** instance. The actual figures come from the filtered **AWS Cost Explorer** table for **1–30 November 2026**, captured on **28 November 2026**.
 
-| Service | Estimated monthly cost (USD) |
-| --- | ---: |
-| **Amazon EC2** and **EBS** | 13–23 |
-| **Amazon RDS** for PostgreSQL | 20–27 |
-| **Amazon S3** | 1–3 |
-| **Amazon ECR** | 0.5–2 |
-| **Amazon CloudFront** | 0–3 |
-| **AWS WAF** | 6–10 |
-| **Amazon Route 53** | 0.5–1 |
-| **AWS Lambda** and **EventBridge** | 0–1 |
-| **AWS Secrets Manager** | 1–3 |
-| **Amazon CloudWatch** | 1–4 |
-| **AWS CloudTrail** | 0–2 |
-| Public IPv4 | 3.65 |
-| **S3 gateway endpoint** | 0 |
-| Estimated total | 46.65–82.65 |
+| Service or cost group | Estimated (USD/month) | Recorded actual (USD) |
+| --- | ---: | ---: |
+| **Amazon RDS for PostgreSQL** | 20–27 | 13.68 |
+| **Amazon EC2** and **Amazon EBS** | 13–23 | 7.07 (5.69 EC2-Instances + 1.38 EC2-Other) |
+| **AWS WAF** | 6–10 | 2.37 |
+| **Amazon Route 53** | 0.50–1 | 0.50 |
+| **Amazon ECR** | 0.50–2 | 0.01 |
+| **Amazon S3** | 1–3 | 0.00 |
+| **Amazon CloudFront** | 0–3 | 0.00 |
+| **AWS Secrets Manager** | 1–3 | 0.00 |
+| **Amazon VPC** | — | 2.16 |
+| **AWS Lambda** and **Amazon EventBridge** | 0–1 | 0.00 for **Lambda**, **EventBridge** — |
+| **Amazon CloudWatch** | 1–4 | — |
+| **AWS CloudTrail** | 0–2 | — |
+| Public IPv4 | 3.65 | — |
+| **S3 Gateway Endpoint** | 0 | — |
+| **Total** | **46.65–82.65** | **25.80** |
+
+A dash (**—**) means the estimate or the report screenshot does not show a separate amount for that item. The actual **EC2** figure combines the `EC2-Instances` and `EC2-Other` categories. The screenshot does not itemize **EBS** or public IPv4, so **VPC** remains on its own row. The actual total comes from the **Total costs** row in the Cost Explorer table.
 
 The estimate excludes **Amazon Bedrock**, the OpenAI API, the external collection service, taxes, and domain registration. Actual costs depend on resource configuration and usage.
 
-### Costs recorded in AWS Cost Explorer
+### Why were the recorded costs lower than estimated?
 
-The AWS Cost Explorer table for **1–30 November 2026** showed **USD 25.80** when captured on **28 November 2026**. The largest line items were **RDS** (USD 13.68) and **EC2 Instances** (USD 5.69). The figures reflect the report's applied filters.
+- **Minimal demo setup.** Macket used one small **EC2** instance for the demo. The two **EC2** cost categories totaled **USD 7.07** at the time of capture, below the **USD 13–23 per month** estimate for **EC2** and **EBS**.
+- **Low data volume and traffic.** The demo received few real listings, images, and user requests, keeping storage, content delivery, and per-run processing needs low.
+- **Limited collection runs.** The Workshop records **EventBridge Scheduler** as disabled at the documented check. Trial runs capped the number of posts, so collection and processing load was lower than it would be with regular runs.
 
 ![AWS cost table and November 2026 date range](/images/2-Proposal/macket-cost-explorer-nov-2026.png)
 

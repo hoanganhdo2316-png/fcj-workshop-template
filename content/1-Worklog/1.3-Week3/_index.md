@@ -1,27 +1,25 @@
 ---
 title: "Week 3 Worklog"
-date: 2025-10-06
+date: 2026-09-28
 weight: 3
 chapter: false
-pre: " <b> 1.3. </b> "
+pre: " <b> 1.3 </b> "
 ---
 
-**Period:** 06/10/2025 – 12/10/2025
+**Period:** 28/09/2026 – 04/10/2026
 
-### Week 3 objectives
+## First **EC2** server and **VPC**
 
-- Learn AWS storage and managed relational database concepts.
-- Understand how application secrets should be stored and retrieved.
+### Tasks carried out this week
 
-### Learning activities during the week
-
-| No. | Activities | Start Date | Completion Date | Reference Material |
+| No. | Task | Start Date | Completion Date | Reference |
 | ---: | --- | --- | --- | --- |
-| 1 | Studied **S3** buckets, objects, storage classes, access policies, and common data protection controls. | 06/10/2025 | 07/10/2025 | [**Amazon S3**](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
-| 2 | Reviewed **RDS** managed databases, backups, availability, and the difference between application and database responsibilities. | 08/10/2025 | 09/10/2025 | [**Amazon RDS**](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) |
-| 3 | Learned how **AWS Secrets Manager** can store sensitive values and support controlled access and rotation. | 10/10/2025 | 12/10/2025 | [**AWS Secrets Manager**](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) |
+| 1 | Studied **EC2** instance types, AMIs, storage, security groups, and instance access. | 29/09/2026 | 30/09/2026 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
+| 2 | Reviewed **VPC** concepts, subnets, route tables, internet gateways, and network boundaries. | 01/10/2026 | 02/10/2026 | [**Amazon VPC**](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
+| 3 | Compared public and private subnet patterns and the role of **IAM** in instance access. | 03/10/2026 | 05/10/2026 | [**VPC** subnets](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html), [**EC2** **IAM** roles](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) |
+| 4 | Tried launching my first **Amazon EC2** instance using a micro instance type. | 29/09/2026 | 05/10/2026 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
+| 5 | Learned how to connect to an **Amazon EC2** instance over SSH using a `.pem` private key. | 29/09/2026 | 29/09/2026 | [SSH – **Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) |
 
-### Weekly results
+### Achievements this week
 
-- Distinguished object storage from managed relational database storage.
-- Understood why passwords and connection strings should not be hard-coded in source code.
+Connected to the **EC2** server over SSH with a `.pem` key. The first instance was launched in a European Region, which led to high latency. Tasks ending on 05/10 continued into Monday of Week 4.

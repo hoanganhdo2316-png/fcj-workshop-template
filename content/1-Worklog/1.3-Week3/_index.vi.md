@@ -1,27 +1,25 @@
 ---
 title: "Worklog Tuần 3"
-date: 2025-10-06
+date: 2026-09-28
 weight: 3
 chapter: false
-pre: " <b> 1.3. </b> "
+pre: " <b> 1.3 </b> "
 ---
 
-**Thời gian:** 06/10/2025 – 12/10/2025
+**Thời gian:** 28/09/2026 – 04/10/2026
 
-### Mục tiêu tuần 3
+## Máy chủ **EC2** đầu tiên và **VPC**
 
-- Tìm hiểu storage và cơ sở dữ liệu quan hệ được quản lý trên AWS.
-- Hiểu cách lưu trữ và truy xuất thông tin bí mật của ứng dụng.
-
-### Nội dung học tập trong tuần
+### Nội dung thực hiện trong tuần
 
 | STT | Nội dung thực hiện | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | ---: | --- | --- | --- | --- |
-| 1 | Tìm hiểu **S3** bucket, object, storage class, access policy và các biện pháp bảo vệ dữ liệu. | 06/10/2025 | 07/10/2025 | [**Amazon S3**](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
-| 2 | Tìm hiểu **RDS**, backup, availability và ranh giới trách nhiệm giữa ứng dụng với database. | 08/10/2025 | 09/10/2025 | [**Amazon RDS**](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) |
-| 3 | Tìm hiểu **AWS Secrets Manager** dùng để lưu trữ, kiểm soát và xoay vòng secret. | 10/10/2025 | 12/10/2025 | [**AWS Secrets Manager**](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) |
+| 1 | Tìm hiểu loại instance, AMI, storage, security group và cách truy cập **EC2**. | 29/09/2026 | 30/09/2026 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
+| 2 | Ôn tập **VPC**, subnet, route table, internet gateway và ranh giới mạng. | 01/10/2026 | 02/10/2026 | [**Amazon VPC**](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
+| 3 | Phân biệt public/private subnet và vai trò của **IAM** trong truy cập instance. | 03/10/2026 | 05/10/2026 | [**VPC** subnets](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html), [**EC2** **IAM** roles](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) |
+| 4 | Thử dựng máy chủ **Amazon EC2** đầu tiên với loại instance micro. | 29/09/2026 | 05/10/2026 | [**Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
+| 5 | Học cách kết nối đến máy chủ **Amazon EC2** qua SSH bằng tệp khóa riêng `.pem`. | 29/09/2026 | 29/09/2026 | [SSH – **Amazon EC2**](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) |
 
 ### Kết quả đạt được trong tuần
 
-- Phân biệt object storage với managed relational database.
-- Hiểu vì sao không nên hard-code password hoặc connection string trong source code.
+Kết nối được với máy chủ **EC2** qua SSH bằng tệp `.pem`. Lần dựng đầu tiên chọn nhầm Region châu Âu nên độ trễ cao. Các công việc có ngày hoàn thành 05/10 tiếp tục sang thứ Hai của Tuần 4.

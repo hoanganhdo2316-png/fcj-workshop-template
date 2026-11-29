@@ -1,8 +1,9 @@
 ---
-title: "Clean up lab resources"
+title: "DNS and security"
 weight: 7
 chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-Disable the lab schedule and save the evidence. Identify the lab's EC2, RDS, S3 data, and other temporary resources. Check backup needs before cleanup and preserve shared Macket resources.
+- [5.7.1. AWS Secrets Manager](5.7.1-secrets-manager/)
+- [5.7.2. AWS WAF, CloudFront & Route 53](5.7.2-waf-cloudfront-route53/)

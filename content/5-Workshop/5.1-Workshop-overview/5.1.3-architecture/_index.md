@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Solution architecture"
 weight: 3
 chapter: false

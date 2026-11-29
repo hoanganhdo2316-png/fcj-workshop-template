@@ -111,6 +111,15 @@ a:hover {
   transition: width 0.5s ease;
   background-color: var(--MAIN-LINK-HOVER-color);
 }
+
+/* Keep evidence images compact in the report and full size in the lightbox. */
+#body-inner img[src*="/images/2-Proposal/macket-cost-explorer-"],
+#body-inner img[src*="/images/4-EventParticipated/"],
+#body-inner img[src*="/images/5-Workshop/"][src*="/macket-"]:not([src$="/macket-ai-worker-stages.png"]) {
+  max-width: 75%;
+  height: auto;
+}
+
 #sidebar {
   background-color: var(--MENU-SECTIONS-BG-color);
 }

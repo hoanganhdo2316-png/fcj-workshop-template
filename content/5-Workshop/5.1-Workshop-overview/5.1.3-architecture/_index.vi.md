@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Kiến trúc giải pháp"
 weight: 3
 chapter: false

@@ -1,27 +1,27 @@
 ---
 title: "Week 4 Worklog"
-date: 2025-10-13
+date: 2026-10-05
 weight: 4
 chapter: false
-pre: " <b> 1.4. </b> "
+pre: " <b> 1.4 </b> "
 ---
 
-**Period:** 13/10/2025 – 19/10/2025
+**Period:** 05/10/2026 – 11/10/2026
 
-### Week 4 objectives
+## **S3**, **RDS**, **Secrets Manager**, **Lambda**, and **EventBridge**
 
-- Understand serverless compute and event-driven application design.
-- Learn how events can trigger or route work between services.
+On 05/10, I completed the **EC2** practice and **VPC** review started in [Week 3](../1.3-week3/).
 
-### Learning activities during the week
+### Tasks carried out this week
 
-| No. | Activities | Start Date | Completion Date | Reference Material |
+| No. | Task | Start Date | Completion Date | Reference |
 | ---: | --- | --- | --- | --- |
-| 1 | Studied **Lambda** functions, handlers, runtime limits, execution roles, and invocation models. | 13/10/2025 | 14/10/2025 | [**AWS Lambda**](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
-| 2 | Reviewed **EventBridge** event buses, rules, event patterns, schedules, and targets. | 15/10/2025 | 16/10/2025 | [**Amazon EventBridge**](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) |
-| 3 | Compared synchronous requests with asynchronous event-driven flows. | 17/10/2025 | 19/10/2025 | [**Lambda** invocation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html), [**Amazon EventBridge**](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) |
+| 1 | Studied **S3** buckets, objects, storage classes, access policies, and common data protection controls. | 06/10/2026 | 06/10/2026 | [**Amazon S3**](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| 2 | Reviewed **RDS** managed databases, backups, availability, and the difference between application and database responsibilities. | 07/10/2026 | 08/10/2026 | [**Amazon RDS**](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) |
+| 3 | Learned how **AWS Secrets Manager** can store sensitive values and support controlled access and rotation. | 09/10/2026 | 09/10/2026 | [**AWS Secrets Manager**](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) |
+| 4 | Studied **Lambda** functions, handlers, runtime limits, execution roles, and invocation models. | 10/10/2026 | 10/10/2026 | [**AWS Lambda**](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| 5 | Reviewed **EventBridge** event buses, rules, event patterns, schedules, and targets. | 11/10/2026 | 11/10/2026 | [**Amazon EventBridge**](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) |
 
-### Weekly results
+### Achievements this week
 
-- Understood when **Lambda** is appropriate for short-lived, event-driven processing.
-- Learned how **EventBridge** can decouple event producers from consumers.
+Learned the roles of storage, databases, and secrets management. Compared synchronous function calls with event-driven processing.

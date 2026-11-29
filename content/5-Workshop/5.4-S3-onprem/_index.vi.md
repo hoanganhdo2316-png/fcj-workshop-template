@@ -1,24 +1,37 @@
 ---
-title: "Thiết lập luồng dữ liệu"
-weight: 4
+title: "Cấu hình Lambda"
+weight: 5
 chapter: false
-pre: " <b> 5.4. </b> "
-aliases:
-  - /5-workshop/5.4-s3-onprem/5.4.1-create-media-storage/
-  - /5-workshop/5.4-s3-onprem/5.4.2-connect-apify/
-  - /5-workshop/5.4-s3-onprem/5.4.3-configure-ai/
+pre: " <b> 5.5. </b> "
 ---
 
-1. **S3:** Tạo bucket ảnh tại Singapore với **Block Public Access**. Cấp IAM role của EC2 quyền trên prefix ảnh. Media Worker lưu ảnh vào bucket, còn backend cấp URL ký sẵn để giao diện đọc ảnh.
-2. **Apify:** Chọn Actor, nhóm nguồn và giới hạn số bài. Cấu hình `APIFY_TOKEN` và `APIFY_WEBHOOK_TOKEN` trên backend. Trong **Integrations**, thêm **HTTP request**, chọn sự kiện **Run succeeded** (`ACTOR.RUN.SUCCEEDED`) và gửi tới `/api/webhooks/apify` qua HTTPS với header `X-Webhook-Token`.
+Xem [5.4 – Luồng Developer](../5.6-cleanup/) để biết vai trò của Docker và **Amazon ECR**.
 
-   Khi lượt thu thập hoàn tất thành công, Apify tự gửi webhook. Backend dùng run ID trong thông báo để lấy kết quả và nhập vào RDS. Nhờ vậy, backend không cần liên tục gửi yêu cầu kiểm tra trạng thái lượt chạy.
+1. **Chuẩn bị.** Tạo private repository `macket-apify-collector` trên **Amazon ECR** tại Singapore. Dùng cùng Region khi tạo hàm **AWS Lambda**.
 
-   ![Apify Integrations với webhook HTTP được bật cho sự kiện Run succeeded](/images/5-Workshop/5.4-S3-onprem/macket-apify-webhook.png)
+2. **Build và đẩy image.** Từ thư mục gốc của repo, chạy trong Bash hoặc Git Bash với Docker Buildx và AWS CLI đã đăng nhập.
 
-3. **AI Worker:** Cấu hình OpenAI API, system prompt và giới hạn xử lý. Dùng runner trong `deploy/macket-ai-pipeline*` cho triển khai container. Stage 1 phân loại bài. Bài bán của cá nhân đủ điều kiện sang Stage 2 để trích xuất dữ liệu sản phẩm trước khi xử lý ảnh.
+   ```bash
+   REGION=ap-southeast-1
+   ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
+   REGISTRY="$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"
+   IMAGE_URI="$REGISTRY/macket-apify-collector:lab-$(git rev-parse --short HEAD)"
 
-   ![Hai giai đoạn của AI Worker: phân loại bài đăng và trích xuất thông tin](/images/5-Workshop/5.4-S3-onprem/macket-ai-worker-stages.png)
+   aws ecr get-login-password --region "$REGION" |
+     docker login --username AWS --password-stdin "$REGISTRY"
+   docker buildx build --platform linux/amd64 --provenance=false --load \
+     -f apify/Dockerfile.lambda -t "$IMAGE_URI" apify
+   docker push "$IMAGE_URI"
+   printf '%s\n' "$IMAGE_URI"
+   ```
 
-<!-- ẢNH 05: Bài mẫu trong Apify và bản ghi tương ứng trong RDS. -->
-<!-- ẢNH 06: Kết quả AI và ảnh S3 của cùng bài mẫu. -->
+3. **Tạo hàm Lambda.** Chọn **Container image**, dùng `IMAGE_URI` vừa in, chọn `x86_64` và gắn role có quyền ghi log, ví dụ với policy `AWSLambdaBasicExecutionRole`. Hàm cần truy cập backend Macket và Apify qua HTTPS. Trong **Environment variables**, đặt:
+
+   - `COLLECTOR_CONFIG_URL` là `https://your-domain.example/api/collector/config`.
+   - `COLLECTOR_CONFIG_TOKEN` trùng với token cấu hình của backend.
+
+4. **Kiểm tra.** Bật một nhóm Facebook mẫu rồi chạy test với `{"dry_run": true}`. Kết quả `DRY_RUN` xác nhận hàm đọc được cấu hình mà chưa khởi chạy Apify. Sau khi thiết lập webhook ở [5.6 – Thiết lập luồng dữ liệu](../5.5-policy/), chạy test với `{}`, giữ giới hạn bài thấp và lịch tắt. Mở `/aws/lambda/<tên-hàm>` trong **CloudWatch Logs** và đối chiếu `run_id` với **Apify → Runs**.
+
+[Tạo hàm Lambda từ container image](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html).
+
+<!-- ẢNH 07: Nguồn image Lambda, target Scheduler hoặc log lượt chạy. -->
