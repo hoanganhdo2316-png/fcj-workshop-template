@@ -17,6 +17,6 @@ The diagram describes the overall design. The lab starts with the network, EC2 h
 5. **Skip known resellers.** The `Skip Author` list in the database allows later runs to exclude known reseller accounts before calling the AI model.
 6. **Display eligible listings.** FastAPI retrieves products eligible to appear in the Macket storefront.
 
-![Macket AWS solution architecture diagram](/images/2-Proposal/macket-aws-architecture.png)
+![Macket AWS solution architecture diagram](/images/2-Proposal/macket-workshop-architecture.png)
 
 See the [Macket Proposal](../../../2-proposal/) and [AWS environment setup](../../5.2-prerequiste/).

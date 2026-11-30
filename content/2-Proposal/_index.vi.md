@@ -38,7 +38,7 @@ Macket được thiết kế cho AWS Region Singapore. Dự án hiện dùng Ope
 
 Kiến trúc mục tiêu sử dụng AWS Region Asia Pacific (Singapore), `ap-southeast-1`. Kiến trúc bao gồm hạ tầng đã triển khai và các thành phần dự kiến cho những giai đoạn tiếp theo.
 
-![Sơ đồ kiến trúc giải pháp Macket trên AWS](/images/2-Proposal/macket-aws-architecture.png)
+![Sơ đồ kiến trúc giải pháp Macket trên AWS](/images/2-Proposal/macket-workshop-architecture.png)
 
 **Các thành phần chính**
 
