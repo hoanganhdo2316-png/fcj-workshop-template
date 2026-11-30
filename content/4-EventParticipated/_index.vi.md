@@ -20,11 +20,11 @@ pre: " <b> 4. </b> "
 
 Báo cáo ghi lại ba sự kiện tôi đã tham gia.
 
-### [Event 1 · Cloud Mastery](4.1-event1/)
+### [Event 1 · AWS Cloud & AI Day Hanoi](4.3-event3/)
 
-&emsp;**Ngày tham dự:** 14/11/2026
+&emsp;**Ngày tổ chức** 29/09/2026
 
-&emsp;**Vai trò:** Người tham dự
+&emsp;**Hình thức tham dự** Xem chung tại TP. Hồ Chí Minh
 
 ### [Event 2 · Hear, Think, Speak](4.2-event2/)
 
@@ -32,7 +32,9 @@ Báo cáo ghi lại ba sự kiện tôi đã tham gia.
 
 &emsp;**Vai trò:** Người tham dự
 
-### [Event 3 · AWS Cloud & AI Day Hanoi](4.3-event3/)
+### [Event 3 · Cloud Mastery](4.1-event1/)
+
+&emsp;**Ngày tham dự:** 14/11/2026
 
 &emsp;**Vai trò:** Người tham dự
 
