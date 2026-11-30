@@ -47,7 +47,7 @@ The target architecture runs in AWS Asia Pacific (Singapore), `ap-southeast-1`. 
 - **Amazon EC2** hosts the frontend, FastAPI backend, Nginx reverse proxy, AI worker, and search and user-management logic. The initial design uses one instance to control costs.
 - **Amazon RDS for PostgreSQL** stores listings, products, sources, seller IDs, user accounts, and classifications. **Amazon S3** stores images and other unstructured data. The **S3 gateway endpoint** lets eligible EC2 traffic reach S3 over the AWS network.
 - **Amazon EventBridge Scheduler** and **AWS Lambda** are designed to schedule and orchestrate collection. Lambda requests an Apify run, and the collection service sends posts to the backend API.
-- **AWS IAM** and **AWS Secrets Manager** manage permissions and secrets. **Amazon CloudWatch** and **AWS CloudTrail** cover operational monitoring and AWS API auditing in the target architecture. Zalo OAuth is the planned sign-in method.
+- **AWS IAM** and **AWS Secrets Manager** manage permissions and secrets. **Amazon CloudWatch** and **AWS CloudTrail** cover operational monitoring and AWS API auditing in the target architecture.
 
 After collection, the backend checks for duplicate posts and known reseller IDs. The AI worker sends posts that still need classification to the model and receives a JSON result. The system stores the result in **Amazon RDS**, records newly identified reseller IDs for reuse, and serves matching listings through the web interface.
 
@@ -88,7 +88,6 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 
 - Complete the user interface.
 - Develop listing and seller filters.
-- Integrate Zalo OAuth.
 - Refine the search and results display.
 - Test functionality across the system.
 
@@ -101,39 +100,32 @@ After collection, the backend checks for duplicate posts and known reseller IDs.
 - Test load and assess scalability.
 - Review and optimize AWS operating costs.
 
-## 6. Cost estimate & actual costs {#6-budget-estimate}
+## 6. Cost estimate and budget {#6-budget-estimate}
 
-The monthly estimate uses Singapore On-Demand pricing for a reference configuration with one **EC2** instance and one Single-AZ **RDS** instance. The actual figures come from the filtered **AWS Cost Explorer** table for **1–30 November 2026**, captured on **28 November 2026**.
+The estimate for the Macket demo is **USD 29.36**, based on the saved **AWS Pricing Calculator** estimate captured on **28 November 2026**. A dash (**—**) in the estimate column indicates that the screenshot does not show a separate amount for that service. The total comes from the screenshot’s **Estimated cost** summary.
 
-| Service or cost group | Estimated (USD/month) | Recorded actual (USD) |
+The budget column retains the allowances previously planned from **AWS Cost Explorer** figures. A dash (**—**) indicates that no separate budget was set for the service.
+
+| Service or cost group | Reference estimate (USD) | Budget (USD) |
 | --- | ---: | ---: |
-| **Amazon RDS for PostgreSQL** | 20–27 | 13.68 |
-| **Amazon EC2** and **Amazon EBS** | 13–23 | 7.07 (5.69 EC2-Instances + 1.38 EC2-Other) |
-| **AWS WAF** | 6–10 | 2.37 |
-| **Amazon Route 53** | 0.50–1 | 0.50 |
-| **Amazon ECR** | 0.50–2 | 0.01 |
-| **Amazon S3** | 1–3 | 0.00 |
-| **Amazon CloudFront** | 0–3 | 0.00 |
-| **AWS Secrets Manager** | 1–3 | 0.00 |
-| **Amazon VPC** | — | 2.16 |
-| **AWS Lambda** and **Amazon EventBridge** | 0–1 | 0.00 for **Lambda**, **EventBridge** — |
-| **Amazon CloudWatch** | 1–4 | — |
-| **AWS CloudTrail** | 0–2 | — |
-| Public IPv4 | 3.65 | — |
-| **S3 Gateway Endpoint** | 0 | — |
-| **Total** | **46.65–82.65** | **25.80** |
+| **Amazon RDS for PostgreSQL** | — | 23.26–30.10 |
+| **Amazon EC2** | 7.74 | 12.02–15.55 |
+| **AWS WAF** | 2.82 | 4.03–5.21 |
+| **Amazon VPC** | — | 3.67–4.75 |
+| **Amazon Route 53** | 0.50 | 0.85–1.10 |
+| **Amazon ECR** | — | 0.02–0.02 |
+| **Amazon S3** | 0.00 | 3.00–10.00 |
+| **Amazon CloudFront** | 0.09 | 5.00–20.00 |
+| **AWS Secrets Manager** | 0.00 | 2.00–5.00 |
+| **AWS Lambda** | 0.00 | 3.00–12.00 |
+| **Amazon CloudWatch** | 0.86 | — |
+| **Total** | **29.36** | **56.86–103.76** |
 
-A dash (**—**) means the estimate or the report screenshot does not show a separate amount for that item. The actual **EC2** figure combines the `EC2-Instances` and `EC2-Other` categories. The screenshot does not itemize **EBS** or public IPv4, so **VPC** remains on its own row. The actual total comes from the **Total costs** row in the Cost Explorer table.
+The budget includes a contingency because the recorded costs reflect demo usage. Low traffic allows **Amazon EC2** to run on a minimal configuration. Limited collection runs keep **Amazon S3** storage usage low, and **Amazon RDS** currently runs in Single-AZ mode. The contingency covers growth in traffic and data or a future Multi-AZ deployment.
 
-The estimate excludes **Amazon Bedrock**, the OpenAI API, the external collection service, taxes, and domain registration. Actual costs depend on resource configuration and usage.
+![Saved AWS Pricing Calculator estimate showing a total of USD 29.36](/images/2-Proposal/macket-aws-pricing-calculator-nov-2026.png)
 
-### Why were the recorded costs lower than estimated?
-
-- **Minimal demo setup.** Macket used one small **EC2** instance for the demo. The two **EC2** cost categories totaled **USD 7.07** at the time of capture, below the **USD 13–23 per month** estimate for **EC2** and **EBS**.
-- **Low data volume and traffic.** The demo received few real listings, images, and user requests, keeping storage, content delivery, and per-run processing needs low.
-- **Limited collection runs.** The Workshop records **EventBridge Scheduler** as disabled at the documented check. Trial runs capped the number of posts, so collection and processing load was lower than it would be with regular runs.
-
-![AWS cost table and November 2026 date range](/images/2-Proposal/macket-cost-explorer-nov-2026.png)
+*Saved estimate in **AWS Pricing Calculator**.*
 
 **Cost optimization**
 

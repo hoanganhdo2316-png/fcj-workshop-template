@@ -33,4 +33,3 @@ pre: " <b> 5.1.2. </b> "
 | --- | --- |
 | OpenAI API | Phân loại người bán theo system prompt và trả nhãn cho từng bài dưới dạng JSON. |
 | Apify | Thu thập bài đăng từ các nhóm Facebook công khai đã cấu hình và gửi thông báo kết quả qua webhook. |
-| Zalo OAuth | Phương thức đăng nhập dự kiến cho người dùng Macket. |

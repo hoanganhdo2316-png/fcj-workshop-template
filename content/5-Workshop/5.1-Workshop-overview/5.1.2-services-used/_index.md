@@ -33,4 +33,3 @@ pre: " <b> 5.1.2. </b> "
 | --- | --- |
 | OpenAI API | Classifies sellers using the system prompt and returns a JSON label for each post. |
 | Apify | Collects posts from configured public Facebook groups and sends a webhook notification when results are ready. |
-| Zalo OAuth | The planned sign-in method for Macket users. |

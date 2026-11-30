@@ -21,4 +21,6 @@ This workshop builds a small Macket environment in the **Singapore Region**. Sta
 - [5.6. Set up the data flows](5.5-policy/)
 - [5.7. DNS and security](5.7-clean-resources/)
 - [5.8. Logs and metrics](5.8-logs-and-metrics/)
-- [5.9. Cost](5.9-cost/)
+- [5.9. Demo](5.9-demo/)
+- [5.10. Cost](5.9-cost/)
+- [5.11. Clean up resources](5.10-cleanup/)

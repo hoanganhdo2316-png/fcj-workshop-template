@@ -50,8 +50,6 @@ Dự án Macket có 2 luồng dữ liệu chính:
 4. Trình duyệt dùng URL ký sẵn để tải ảnh trực tiếp từ **Amazon S3**.
 5. Người dùng lọc bài theo mẫu MacBook và mở bài đăng Facebook gốc để liên hệ người bán.
 
-Trong kiến trúc mục tiêu, người dùng có thể đăng nhập bằng Zalo OAuth. FastAPI xử lý callback sau khi người dùng cấp quyền trên Zalo.
-
 ![Sơ đồ kiến trúc giải pháp Macket trên AWS](/images/2-Proposal/macket-aws-architecture.png)
 
 Xem thêm [Proposal Macket](../../../2-proposal/) và phần [chuẩn bị môi trường AWS](../../5.2-prerequiste/).
