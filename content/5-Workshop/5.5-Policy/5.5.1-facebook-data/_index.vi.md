@@ -21,8 +21,6 @@ Khi lượt thu thập hoàn tất thành công, Apify tự gửi webhook. Backe
 
 ### b. Thiết lập LLM phân loại
 
-> [Xem cách đánh giá system prompt của nhóm tại đây](../../5.8-logs-and-metrics/5.8.3-system-prompt-evaluation/).
-
 **AI Worker:** Cấu hình OpenAI API, system prompt và giới hạn xử lý. Dùng runner trong `deploy/macket-ai-pipeline*` cho triển khai container. Stage 1 phân loại bài. Bài bán của cá nhân đủ điều kiện sang Stage 2 để trích xuất dữ liệu sản phẩm trước khi xử lý ảnh.
 
 ![Hai giai đoạn của AI Worker: phân loại bài đăng và trích xuất thông tin](/images/5-Workshop/5.4-S3-onprem/macket-ai-worker-stages.png)

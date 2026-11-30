@@ -21,8 +21,6 @@ When a collection run succeeds, Apify automatically sends the webhook. The backe
 
 ### b. Configure LLM classification
 
-> [See how the team evaluated its system prompts](../../5.8-logs-and-metrics/5.8.3-system-prompt-evaluation/).
-
 **AI Worker:** Configure the OpenAI API, system prompt, and processing limits. Use the runner under `deploy/macket-ai-pipeline*` for container deployment. Stage 1 classifies posts. Eligible individual sales proceed to Stage 2 for product extraction before media processing.
 
 ![The two stages of the AI Worker: post classification and information extraction](/images/5-Workshop/5.4-S3-onprem/macket-ai-worker-stages.png)
