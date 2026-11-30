@@ -17,6 +17,6 @@ Sơ đồ mô tả phương án tổng thể. Phần thực hành bắt đầu b
 5. **Loại reseller đã nhận diện.** Danh sách `Skip Author` trong cơ sở dữ liệu giúp các lượt sau bỏ qua tài khoản reseller đã biết trước khi gọi AI.
 6. **Hiển thị bài hợp lệ.** FastAPI truy xuất những sản phẩm đủ điều kiện hiển thị trên giao diện Macket.
 
-![Sơ đồ kiến trúc giải pháp Macket trên AWS](/images/2-Proposal/macket-workshop-architecture.png)
+![Sơ đồ kiến trúc giải pháp Macket trên AWS](/images/2-Proposal/macket-workshop-architecture-final5.png)
 
 Xem thêm [Proposal Macket](../../../2-proposal/) và phần [chuẩn bị môi trường AWS](../../5.2-prerequiste/).
