@@ -1,28 +1,25 @@
 ---
 title: "Cloud Mastery"
 date: 2026-11-14
-weight: 1
+weight: 3
 chapter: false
-pre: " <b> 4.1. </b> "
+pre: " <b> 4.3. </b> "
 ---
 
 **Event date** 14/11/2026
 
 **Role** Attendee
 
-### Session highlights
+### Session reflections
 
-- **Agent observability.** The **Amazon Bedrock AgentCore Observability** session showed how traces and spans can help locate failed steps and identify where an agent spends time or tokens.
-- **Memory and context.** The **AgentCore Memory** session covered context within a session, retrieval across sessions, and the accuracy and privacy considerations of storing prior interactions.
-- **Tool access and deployment.** Sessions on **AgentCore Gateway**, **Identity**, and **Runtime** covered API authorization, OAuth 2.0 and JWT, and running agents built with Strands.
-- **Enterprise AI.** The Cox Automotive and restaurant-chain examples showed how teams moving a prototype into production need to account for reliability, security, scale, and cost.
+Cloud Mastery covered several deployment and operations topics that I had limited experience with. What stayed with me most was what a system needs to run in production, especially reliability, security, scalability, and cost control.
 
 ### Takeaways for Macket
 
-Recording what happens at each step of an AI workflow makes it easier to trace incorrect output or slow processing. For Macket, separate checks for classification and extraction would help compare output quality, latency, and cost at each stage.
+After the event, our team reviewed Macket with long-term operations in mind. We packaged the application with Docker and improved the frontend CI/CD workflow using **Amazon ECR** and **AWS Systems Manager**, making updates and maintenance easier.
+
+We also expanded logging and monitoring. **Amazon CloudWatch** tracks infrastructure health, while **Macket Admin** shows the status of each collection run, classification and extraction progress, and AI costs. This helps the team spot issues and track unexpected spending.
 
 ### Event photo
 
 ![Attending Cloud Mastery](/images/4-EventParticipated/4.1-Cloud-Mastery/event-image.jpg)
-
-[Teammate’s Cloud Mastery report and photo](https://macket.io.vn/workshoptanphuoc/4-eventparticipated/4.1-event1/).

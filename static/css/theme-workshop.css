@@ -114,10 +114,40 @@ a:hover {
 
 /* Keep evidence images compact in the report and full size in the lightbox. */
 #body-inner img[src*="/images/2-Proposal/macket-cost-explorer-"],
-#body-inner img[src*="/images/4-EventParticipated/"],
 #body-inner img[src*="/images/5-Workshop/"][src*="/macket-"]:not([src$="/macket-ai-worker-stages.png"]) {
   max-width: 75%;
   height: auto;
+}
+
+#body-inner img[src*="/images/4-EventParticipated/"] {
+  max-width: min(50%, 360px);
+  height: auto;
+}
+
+#body-inner img[src*="/images/4-EventParticipated/4.1-Cloud-Mastery/"] {
+  max-width: min(50%, 240px);
+}
+
+#body-inner p:has(> img[src*="/4.3-AWS-Cloud-AI-Day-Hanoi/"]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 600px;
+  margin-inline: auto;
+  align-items: start;
+}
+
+#body-inner img[src*="/images/4-EventParticipated/4.3-AWS-Cloud-AI-Day-Hanoi/"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+#body-inner img[src*="/images/4-EventParticipated/4.2-Hear-Think-Speak/"] {
+  display: block;
+  max-width: min(55%, 320px);
+  margin-inline: auto;
 }
 
 #sidebar {

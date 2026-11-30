@@ -19,13 +19,11 @@ pre: " <b> 4. </b> "
 
 This report covers three events I attended.
 
-### [Event 1 · Cloud Mastery](4.1-event1/)
+### [Event 1 · AWS Cloud & AI Day Hanoi](4.3-event3/)
 
-&emsp;**Event date:** 14/11/2026
+&emsp;**Event date** 29 September 2026
 
-&emsp;**Role:** Attendee
-
----
+&emsp;**How I attended** Watch party in Ho Chi Minh City
 
 ### [Event 2 · Hear, Think, Speak](4.2-event2/)
 
@@ -33,6 +31,8 @@ This report covers three events I attended.
 
 &emsp;**Role:** Attendee
 
-### [Event 3 · AWS Cloud & AI Day Hanoi](4.3-event3/)
+### [Event 3 · Cloud Mastery](4.1-event1/)
+
+&emsp;**Event date:** 14/11/2026
 
 &emsp;**Role:** Attendee

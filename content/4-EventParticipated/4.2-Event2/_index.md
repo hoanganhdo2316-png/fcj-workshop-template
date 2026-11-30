@@ -12,17 +12,19 @@ pre: " <b> 4.2. </b> "
 
 ### Session highlights
 
-- **AI and application security.** The session introduced **Amazon Bedrock AgentCore** and discussed how AI can support design and code reviews, including flagging exposed credentials in pull requests. Reviewing business logic still requires application context.
-- **Sharing resources across AWS accounts.** The **AWS Resource Access Manager (AWS RAM)** session used shared subnets to show how a central infrastructure team can manage access for workload accounts. The example also discussed using AZ IDs to match Availability Zones across accounts.
-- **Voice AI architectures.** The speakers compared a cascade of speech recognition, language modeling, and speech synthesis with direct speech-to-speech and full-duplex designs. The trade-offs included latency, interruption handling, and control at each stage.
-- **Banking case study.** A proof of concept in Vietnam illustrated integration with existing banking systems, escalation to human staff, and evaluation using labeled conversation data.
+Two topics stood out to me at **Hear, Think, Speak**:
 
-### Takeaways for Macket
+- **AWS Resource Access Manager (AWS RAM)** lets teams share resources such as subnets across AWS accounts.
+- **Voice agents** recognize speech and process conversations in real time. The banking example helped me see how the technology can be used in practice.
 
-Measuring latency and output quality at each step helps identify where an AI workflow needs improvement. For Macket, the same principle applies to post classification and information extraction.
+### Personal takeaways
+
+Our team has applied little of the material directly to Macket so far. For me, the event broadened my understanding of AWS resource management and voice AI, a topic closely related to my major.
+
+Before the event, I was unsure how teams within a company could work on the same AWS project from separate accounts. I looked further into **AWS RAM** afterward and was impressed by how an infrastructure team can share resources while managing access centrally.
+
+I had previously explored and tried speech-to-text (STT) and text-to-speech (TTS) models. The voice agent session helped me understand how these components work together in a real-time conversation.
 
 ### Event photo
 
 ![Attending Hear, Think, Speak](/images/4-EventParticipated/4.2-Hear-Think-Speak/event-image.png)
-
-[Teammate’s Hear, Think, Speak report](https://macket.io.vn/workshoptanphuoc/4-eventparticipated/4.3-event3/).

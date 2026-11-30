@@ -12,17 +12,19 @@ pre: " <b> 4.2. </b> "
 
 ### Nội dung sự kiện
 
-- **AI và bảo mật ứng dụng.** Phiên trình bày giới thiệu **Amazon Bedrock AgentCore** và cách dùng AI hỗ trợ rà soát thiết kế, mã nguồn và cảnh báo thông tin xác thực bị lộ trong pull request. Những vấn đề liên quan đến nghiệp vụ vẫn cần người hiểu ứng dụng đánh giá.
-- **Chia sẻ tài nguyên giữa các tài khoản AWS.** Phiên về **AWS Resource Access Manager (AWS RAM)** giải thích cách một nhóm hạ tầng có thể chia sẻ subnet cho các tài khoản chạy ứng dụng mà vẫn quản lý quyền tập trung. Ví dụ cũng đề cập cách dùng AZ ID để đối chiếu Availability Zone giữa các tài khoản.
-- **Kiến trúc AI giọng nói.** Các diễn giả so sánh ba cách xây dựng tác nhân thoại: nhận dạng giọng nói → mô hình ngôn ngữ → tổng hợp giọng nói, xử lý giọng nói trực tiếp, và mô hình có thể nghe và nói đồng thời. Phần thảo luận tập trung vào độ trễ, khả năng xử lý khi người dùng ngắt lời và mức độ kiểm soát ở từng bước.
-- **Ví dụ trong ngành ngân hàng.** Một thử nghiệm tại Việt Nam minh họa cách tác nhân thoại kết nối với hệ thống nghiệp vụ, chuyển tiếp cho nhân viên khi cần và đánh giá chất lượng bằng dữ liệu hội thoại đã gắn nhãn.
+Hai nội dung tôi nhớ nhất tại **Hear, Think, Speak** là:
 
-### Bài học và liên hệ với Macket
+- **AWS Resource Access Manager (AWS RAM)** giúp chia sẻ tài nguyên, chẳng hạn như subnet, giữa các tài khoản AWS.
+- **Tác nhân thoại** nhận dạng và xử lý hội thoại giọng nói theo thời gian thực. Ví dụ trong ngành ngân hàng giúp tôi hình dung cách công nghệ này được áp dụng.
 
-Khi một luồng AI có nhiều bước, việc đo riêng độ trễ và chất lượng đầu ra giúp xác định khâu cần cải thiện. Với Macket, nguyên tắc này có thể áp dụng cho hai bước phân loại và trích xuất thông tin bài đăng.
+### Bài học cá nhân
+
+Nhóm tôi chưa áp dụng nhiều nội dung từ sự kiện vào Macket. Với cá nhân tôi, buổi chia sẻ mở rộng hiểu biết về quản trị tài nguyên trên AWS và về AI giọng nói, chủ đề gần với chuyên ngành của tôi.
+
+Trước sự kiện, tôi chưa hình dung được các nhóm trong một công ty phối hợp ra sao khi cùng làm dự án trên AWS nhưng dùng các tài khoản riêng. Sau buổi chia sẻ, tôi tìm hiểu thêm về **AWS RAM** và ấn tượng với cách nhóm hạ tầng có thể chia sẻ tài nguyên trong khi vẫn quản lý quyền truy cập tập trung.
+
+Tôi từng tìm hiểu và dùng thử các mô hình chuyển giọng nói thành văn bản (STT) và chuyển văn bản thành giọng nói (TTS). Phần chia sẻ về tác nhân thoại giúp tôi hiểu rõ hơn cách các thành phần này phối hợp trong một cuộc hội thoại theo thời gian thực.
 
 ### Hình ảnh sự kiện
 
 ![Ảnh tham dự Hear, Think, Speak](/images/4-EventParticipated/4.2-Hear-Think-Speak/event-image.png)
-
-[Tham khảo bài thu hoạch Hear, Think, Speak của đồng đội](https://macket.io.vn/workshoptanphuoc/4-eventparticipated/4.3-event3/).
