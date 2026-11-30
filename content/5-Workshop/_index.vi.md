@@ -21,4 +21,6 @@ Workshop hướng dẫn dựng môi trường Macket ở **Singapore**. Bạn s�
 - [5.6. Thiết lập luồng dữ liệu](5.5-policy/)
 - [5.7. DNS & Bảo mật](5.7-clean-resources/)
 - [5.8. Log & Metrics](5.8-logs-and-metrics/)
-- [5.9. Cost](5.9-cost/)
+- [5.9. Demo](5.9-demo/)
+- [5.10. Cost](5.9-cost/)
+- [5.11. Dọn dẹp tài nguyên](5.10-cleanup/)

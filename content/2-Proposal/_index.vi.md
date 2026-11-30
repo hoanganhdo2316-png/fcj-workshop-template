@@ -47,7 +47,7 @@ Kiến trúc mục tiêu sử dụng AWS Region Asia Pacific (Singapore), `ap-so
 - **Amazon EC2** chạy frontend, backend FastAPI, Nginx reverse proxy, AI Worker, logic tìm kiếm và quản lý người dùng. Giai đoạn đầu dùng một instance để kiểm soát chi phí.
 - **Amazon RDS for PostgreSQL** lưu bài đăng, thông tin sản phẩm, nguồn thu thập, UID người bán, tài khoản và kết quả phân loại. **Amazon S3** lưu ảnh và dữ liệu phi cấu trúc. **S3 gateway endpoint** cho phép lưu lượng phù hợp từ **EC2** đến **S3** đi qua mạng AWS.
 - **Amazon EventBridge Scheduler** và **AWS Lambda** được thiết kế để lên lịch và điều phối việc thu thập. **Lambda** gửi yêu cầu chạy tác vụ cho Apify, sau đó dịch vụ thu thập chuyển bài đăng về backend API.
-- **AWS IAM** và **AWS Secrets Manager** quản lý quyền truy cập và thông tin bí mật. **Amazon CloudWatch** và **AWS CloudTrail** đảm nhiệm giám sát vận hành và ghi nhận hoạt động API trong kiến trúc mục tiêu. Zalo OAuth là phương thức đăng nhập dự kiến.
+- **AWS IAM** và **AWS Secrets Manager** quản lý quyền truy cập và thông tin bí mật. **Amazon CloudWatch** và **AWS CloudTrail** đảm nhiệm giám sát vận hành và ghi nhận hoạt động API trong kiến trúc mục tiêu.
 
 Sau khi nhận dữ liệu, backend kiểm tra bài đăng trùng lặp và đối chiếu UID với danh sách reseller đã biết. AI Worker gửi những bài còn cần phân loại đến mô hình và nhận kết quả JSON. Hệ thống lưu kết quả trong **Amazon RDS**, ghi nhận UID của reseller mới để tái sử dụng và hiển thị các bài phù hợp trên web.
 
@@ -88,7 +88,6 @@ Sau khi nhận dữ liệu, backend kiểm tra bài đăng trùng lặp và đ�
 
 - Hoàn thiện giao diện người dùng.
 - Phát triển các bộ lọc bài đăng và người bán.
-- Tích hợp Zalo OAuth.
 - Tối ưu trải nghiệm tìm kiếm và hiển thị kết quả.
 - Thực hiện kiểm thử chức năng toàn hệ thống.
 
@@ -101,39 +100,32 @@ Sau khi nhận dữ liệu, backend kiểm tra bài đăng trùng lặp và đ�
 - Thực hiện kiểm thử tải và đánh giá khả năng mở rộng.
 - Đánh giá và tối ưu chi phí vận hành AWS.
 
-## 6. Dự toán chi phí & chi phí thực tế {#6-dự-toán-chi-phí}
+## 6. Dự toán và ngân sách {#6-dự-toán-chi-phí}
 
-Dự toán theo tháng dùng giá On-Demand tại Singapore cho cấu hình tham chiếu với một instance **EC2** và một instance **RDS** Single-AZ. Cột thực tế lấy từ bảng **AWS Cost Explorer** có bộ lọc cho kỳ **01–30/11/2026**, tại thời điểm chụp ngày **28/11/2026**.
+Dự toán cho cấu hình demo Macket là **29,36 USD**, theo bản dự toán đã lưu trên **AWS Pricing Calculator** ngày **28/11/2026**. Dấu **—** ở cột dự toán cho biết ảnh chụp chưa hiển thị số tiền riêng của dịch vụ đó. Tổng lấy trực tiếp từ mục **Estimated cost** trong ảnh.
 
-| Dịch vụ hoặc nhóm chi phí | Dự toán (USD/tháng) | Thực tế ghi nhận (USD) |
+Cột ngân sách giữ mức dự phòng đã lập từ số liệu **AWS Cost Explorer**. Dấu **—** ở cột này cho biết dịch vụ chưa có mức ngân sách riêng.
+
+| Dịch vụ hoặc nhóm chi phí | Dự toán tham chiếu (USD) | Ngân sách (USD) |
 | --- | ---: | ---: |
-| **Amazon RDS for PostgreSQL** | 20–27 | 13,68 |
-| **Amazon EC2** và **Amazon EBS** | 13–23 | 7,07 (5,69 EC2-Instances + 1,38 EC2-Other) |
-| **AWS WAF** | 6–10 | 2,37 |
-| **Amazon Route 53** | 0,50–1 | 0,50 |
-| **Amazon ECR** | 0,50–2 | 0,01 |
-| **Amazon S3** | 1–3 | 0,00 |
-| **Amazon CloudFront** | 0–3 | 0,00 |
-| **AWS Secrets Manager** | 1–3 | 0,00 |
-| **Amazon VPC** | — | 2,16 |
-| **AWS Lambda** và **Amazon EventBridge** | 0–1 | 0,00 cho **Lambda**, **EventBridge** — |
-| **Amazon CloudWatch** | 1–4 | — |
-| **AWS CloudTrail** | 0–2 | — |
-| Public IPv4 | 3,65 | — |
-| **S3 Gateway Endpoint** | 0 | — |
-| **Tổng** | **46,65–82,65** | **25,80** |
+| **Amazon RDS for PostgreSQL** | — | 23,26–30,10 |
+| **Amazon EC2** | 7,74 | 12,02–15,55 |
+| **AWS WAF** | 2,82 | 4,03–5,21 |
+| **Amazon VPC** | — | 3,67–4,75 |
+| **Amazon Route 53** | 0,50 | 0,85–1,10 |
+| **Amazon ECR** | — | 0,02–0,02 |
+| **Amazon S3** | 0,00 | 3,00–10,00 |
+| **Amazon CloudFront** | 0,09 | 5,00–20,00 |
+| **AWS Secrets Manager** | 0,00 | 2,00–5,00 |
+| **AWS Lambda** | 0,00 | 3,00–12,00 |
+| **Amazon CloudWatch** | 0,86 | — |
+| **Tổng** | **29,36** | **56,86–103,76** |
 
-Dấu **—** nghĩa là bảng dự toán hoặc ảnh báo cáo không cung cấp số riêng cho khoản đó. Dòng **EC2** thực tế cộng hai nhóm AWS hiển thị là `EC2-Instances` và `EC2-Other`. Ảnh không tách riêng **EBS** hay Public IPv4, nên chi phí **VPC** được giữ ở dòng riêng. Tổng thực tế lấy từ dòng **Total costs** của bảng Cost Explorer.
+Ngân sách có thêm phần dự phòng vì chi phí ghi nhận phản ánh giai đoạn demo. Lượng truy cập còn thấp nên **Amazon EC2** chỉ chạy với cấu hình tối thiểu. Các lượt thu thập còn giới hạn nên dung lượng lưu trữ trên **Amazon S3** chưa đáng kể, và **Amazon RDS** hiện chạy Single-AZ. Khoản dự phòng dành cho lúc lưu lượng và dữ liệu tăng, hoặc khi cần triển khai Multi-AZ.
 
-Dự toán chưa bao gồm **Amazon Bedrock**, OpenAI API, dịch vụ crawling bên ngoài, thuế và đăng ký tên miền. Chi phí thực tế phụ thuộc vào cấu hình tài nguyên và mức sử dụng.
+![Bản dự toán đã lưu trong AWS Pricing Calculator hiển thị tổng 29,36 USD](/images/2-Proposal/macket-aws-pricing-calculator-nov-2026.png)
 
-### Vì sao chi phí ghi nhận thấp hơn dự toán?
-
-- **Cấu hình demo tối thiểu.** Macket dùng một instance **EC2** cấu hình nhỏ cho giai đoạn demo. Hai nhóm chi phí liên quan đến **EC2** cộng lại là **7,07 USD** tại thời điểm chụp, thấp hơn khoảng dự toán **13–23 USD/tháng** cho **EC2** và **EBS**.
-- **Ít dữ liệu thực và lưu lượng truy cập.** Lượng bài đăng, ảnh và yêu cầu từ người dùng trong giai đoạn demo còn thấp, nên nhu cầu lưu trữ, phân phối nội dung và xử lý theo lượt cũng thấp.
-- **Thu thập có giới hạn.** Workshop ghi nhận **EventBridge Scheduler** đang tắt tại lần kiểm tra. Các lượt thử có giới hạn số bài, nên tải từ thu thập và xử lý thấp hơn khi hệ thống chạy định kỳ.
-
-![Bảng chi phí AWS và kỳ báo cáo tháng 11/2026](/images/2-Proposal/macket-cost-explorer-nov-2026.png)
+*Bản dự toán đã lưu trên **AWS Pricing Calculator**.*
 
 **Chiến lược tối ưu chi phí**
 

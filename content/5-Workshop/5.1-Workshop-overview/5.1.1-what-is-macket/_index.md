@@ -50,8 +50,6 @@ Macket has two main data flows:
 4. The browser uses the presigned URLs to download images directly from **Amazon S3**.
 5. The user filters listings by MacBook model and opens the original Facebook post to contact the seller.
 
-In the target architecture, users can sign in with Zalo OAuth. FastAPI handles the callback after the user authorizes access on Zalo.
-
 ![Macket AWS solution architecture diagram](/images/2-Proposal/macket-aws-architecture.png)
 
 See the [Macket Proposal](../../../2-proposal/) and [AWS environment setup](../../5.2-prerequiste/).
