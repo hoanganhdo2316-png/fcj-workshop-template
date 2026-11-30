@@ -25,13 +25,21 @@ The internship broadened my experience in web development and cloud computing, b
 ---
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+
+- **What did you find most satisfying during your internship?**
+
+  I appreciated the work environment, the professional processes, and the support from the mentors and program coordinators.
+- **What should the company improve for future interns?**
+
+  I would like the office booking system to support group reservations. Some teammates were approved for different time slots, which made it harder to meet in person and work together.
+- **Would you recommend this internship to a friend? Why?**
+
+  Yes. I would recommend an internship at **AWS** because of the professional environment and the support interns receive while learning and working on projects.
 
 ---
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+
+- **Continue the program.** I hope the program continues for future cohorts.
+- **Improve office booking.** I suggest allowing group reservations so teammates can book the same time slot and work together in person.
+- **Simplify the final submission.** In my view, the Proposal, Workshop, and Markdown summary cover much of the same material and differ mainly in detail. Allowing cross-references between deliverables would reduce repetition.
