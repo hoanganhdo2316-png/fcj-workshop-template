@@ -38,7 +38,7 @@ Macket is designed for the AWS Singapore Region. The project uses the OpenAI API
 
 The target architecture runs in AWS Asia Pacific (Singapore), `ap-southeast-1`. It includes resources already deployed and components planned for later phases.
 
-![Macket AWS solution architecture diagram](/images/2-Proposal/macket-workshop-architecture.png)
+![Macket AWS solution architecture diagram](/images/2-Proposal/macket-workshop-architecture-final5.png)
 
 **Main components**
 

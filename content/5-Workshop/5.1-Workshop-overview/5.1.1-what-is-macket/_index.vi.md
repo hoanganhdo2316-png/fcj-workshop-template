@@ -50,6 +50,6 @@ Dự án Macket có 2 luồng dữ liệu chính:
 4. Trình duyệt dùng URL ký sẵn để tải ảnh trực tiếp từ **Amazon S3**.
 5. Người dùng lọc bài theo mẫu MacBook và mở bài đăng Facebook gốc để liên hệ người bán.
 
-![Sơ đồ kiến trúc giải pháp Macket trên AWS](/images/2-Proposal/macket-workshop-architecture.png)
+![Sơ đồ kiến trúc giải pháp Macket trên AWS](/images/2-Proposal/macket-workshop-architecture-final5.png)
 
 Xem thêm [Proposal Macket](../../../2-proposal/) và phần [chuẩn bị môi trường AWS](../../5.2-prerequiste/).
